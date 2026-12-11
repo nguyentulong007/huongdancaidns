@@ -1,0 +1,464 @@
+/**
+ * Cấu hình nhanh đường dẫn trang web
+ * Bạn có thể đổi sang tên miền riêng của mình tại đây
+ */
+const SITE_CONFIG = {
+  homeUrl: "https://kivoshop.xyz/",
+  pricingUrl: "https://kivoshop.xyz/#pricing",
+  downloadUrl: "https://kivoshop.xyz/Free.mobileconfig",
+};
+
+const TOTAL_STEPS = 15;
+const STORAGE_KEY_DONE = "locket_dns_done_steps_v1";
+const STORAGE_KEY_THEME = "locket_dns_theme_v1";
+
+document.addEventListener("DOMContentLoaded", () => {
+  applySiteConfig();
+  initTheme();
+  initProgressAndSteps();
+  initPhaseObserver();
+  initViewMode();
+  initLightbox();
+  initCopyLink();
+  initScrollTop();
+});
+
+/* =========================================
+   1. Apply Configurable Links
+========================================= */
+function applySiteConfig() {
+  document.querySelectorAll("[data-config-link]").forEach((el) => {
+    const key = el.getAttribute("data-config-link");
+    if (key && SITE_CONFIG[key]) {
+      el.setAttribute("href", SITE_CONFIG[key]);
+    }
+  });
+}
+
+/* =========================================
+   2. Dark / Light Theme
+========================================= */
+function initTheme() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const metaTheme = document.getElementById("meta-theme-color");
+  const saved = localStorage.getItem(STORAGE_KEY_THEME);
+
+  const setTheme = (theme) => {
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (metaTheme) metaTheme.setAttribute("content", "#13100C");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (metaTheme) metaTheme.setAttribute("content", "#FFFBF1");
+    }
+    localStorage.setItem(STORAGE_KEY_THEME, theme);
+  };
+
+  if (saved) {
+    setTheme(saved);
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    setTheme(isDark ? "light" : "dark");
+  });
+}
+
+/* =========================================
+   3. Step Progress Checklist (localStorage)
+========================================= */
+let completedSteps = new Set();
+
+function loadCompletedSteps() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_DONE);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_STEPS));
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return new Set();
+}
+
+function saveCompletedSteps() {
+  try {
+    localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify([...completedSteps]));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function initProgressAndSteps() {
+  completedSteps = loadCompletedSteps();
+  const resetBtn = document.getElementById("reset-progress");
+
+  document.querySelectorAll("[data-toggle-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const stepNum = Number(btn.getAttribute("data-toggle-step"));
+      const wasAllDone = completedSteps.size === TOTAL_STEPS;
+
+      if (completedSteps.has(stepNum)) {
+        completedSteps.delete(stepNum);
+      } else {
+        completedSteps.add(stepNum);
+      }
+
+      saveCompletedSteps();
+      renderProgressUI();
+
+      if (!wasAllDone && completedSteps.size === TOTAL_STEPS) {
+        showToast("Tuyệt vời! Bạn đã hoàn thành đủ 15/15 bước!");
+        launchConfetti();
+      }
+    });
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    completedSteps.clear();
+    saveCompletedSteps();
+    renderProgressUI();
+    showToast("Đã đặt lại tiến độ hướng dẫn.");
+  });
+
+  renderProgressUI();
+}
+
+function renderProgressUI() {
+  const countEl = document.getElementById("progress-count");
+  const fillEl = document.getElementById("progress-fill");
+  const resetBtn = document.getElementById("reset-progress");
+
+  const doneCount = completedSteps.size;
+  const pct = Math.round((doneCount / TOTAL_STEPS) * 100);
+
+  if (countEl) countEl.textContent = `${doneCount}/${TOTAL_STEPS}`;
+  if (fillEl) {
+    fillEl.style.width = `${pct}%`;
+    fillEl.classList.toggle("complete", doneCount === TOTAL_STEPS);
+  }
+  if (resetBtn) resetBtn.hidden = doneCount === 0;
+
+  document.querySelectorAll(".step-card").forEach((card) => {
+    const stepNum = Number(card.getAttribute("data-step"));
+    const isDone = completedSteps.has(stepNum);
+    card.classList.toggle("is-done", isDone);
+
+    const btn = card.querySelector("[data-toggle-step]");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(isDone));
+      const label = btn.querySelector(".done-label");
+      if (label) {
+        label.textContent = isDone ? "Đã hoàn thành" : "Đánh dấu đã xong";
+      }
+    }
+  });
+
+  // Update focus dots if rendered
+  document.querySelectorAll(".focus-dot").forEach((dot) => {
+    const stepNum = Number(dot.getAttribute("data-focus-step"));
+    dot.classList.toggle("done", completedSteps.has(stepNum));
+  });
+}
+
+/* =========================================
+   4. Sticky Phase Active Highlight on Scroll
+========================================= */
+function initPhaseObserver() {
+  const pills = document.querySelectorAll(".phase-pill");
+  const cards = document.querySelectorAll(".step-card");
+
+  if (!("IntersectionObserver" in window) || !cards.length) return;
+
+  const setActivePhase = (phase) => {
+    pills.forEach((pill) => {
+      pill.classList.toggle("active", pill.getAttribute("data-phase") === String(phase));
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0) {
+        const phase = visible[0].target.getAttribute("data-phase");
+        if (phase) setActivePhase(phase);
+      }
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+}
+
+/* =========================================
+   5. View Mode Switcher (All vs Focus Mode)
+========================================= */
+function initViewMode() {
+  const stepsFlow = document.getElementById("steps-flow");
+  const focusNav = document.getElementById("focus-nav");
+  const focusDots = document.getElementById("focus-dots");
+  const prevBtn = document.getElementById("focus-prev");
+  const nextBtn = document.getElementById("focus-next");
+  const viewButtons = document.querySelectorAll(".view-btn");
+
+  let currentMode = "all";
+  let activeStep = 1;
+
+  // Build 1..15 step selector dots
+  if (focusDots) {
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "focus-dot";
+      dot.textContent = String(i);
+      dot.setAttribute("data-focus-step", String(i));
+      dot.setAttribute("aria-label", `Đi tới Bước ${i}`);
+      dot.addEventListener("click", () => goToFocusStep(i));
+      focusDots.appendChild(dot);
+    }
+  }
+
+  function goToFocusStep(stepNum) {
+    activeStep = Math.min(TOTAL_STEPS, Math.max(1, stepNum));
+    document.querySelectorAll(".step-card").forEach((card) => {
+      const num = Number(card.getAttribute("data-step"));
+      card.classList.toggle("focus-active", num === activeStep);
+    });
+    document.querySelectorAll(".focus-dot").forEach((dot) => {
+      const num = Number(dot.getAttribute("data-focus-step"));
+      dot.classList.toggle("active", num === activeStep);
+    });
+    if (prevBtn) prevBtn.disabled = activeStep === 1;
+    if (nextBtn) nextBtn.disabled = activeStep === TOTAL_STEPS;
+
+    // Highlight matching phase pill
+    const activeCard = document.querySelector(`.step-card[data-step="${activeStep}"]`);
+    const phase = activeCard?.getAttribute("data-phase");
+    if (phase) {
+      document.querySelectorAll(".phase-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.getAttribute("data-phase") === phase);
+      });
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    const isFocus = mode === "focus";
+
+    stepsFlow?.classList.toggle("focus-mode", isFocus);
+    if (focusNav) focusNav.hidden = !isFocus;
+
+    viewButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-view") === mode);
+    });
+
+    if (isFocus) {
+      // Jump to first incomplete step, or step 1 if all done
+      let firstUndone = 1;
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        if (!completedSteps.has(i)) {
+          firstUndone = i;
+          break;
+        }
+      }
+      goToFocusStep(firstUndone);
+      renderProgressUI();
+    }
+  }
+
+  viewButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setMode(btn.getAttribute("data-view") || "all");
+    });
+  });
+
+  prevBtn?.addEventListener("click", () => goToFocusStep(activeStep - 1));
+  nextBtn?.addEventListener("click", () => goToFocusStep(activeStep + 1));
+
+  // If clicking a phase pill while in focus mode, jump to that phase's first step
+  document.querySelectorAll(".phase-pill, .roadmap-item").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (currentMode !== "focus") return;
+      const href = link.getAttribute("href");
+      if (href === "#phase-1") { e.preventDefault(); goToFocusStep(1); }
+      if (href === "#phase-2") { e.preventDefault(); goToFocusStep(3); }
+      if (href === "#phase-3") { e.preventDefault(); goToFocusStep(12); }
+    });
+  });
+}
+
+/* =========================================
+   6. Lightbox Image Zoom
+========================================= */
+function initLightbox() {
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbBadge = document.getElementById("lightbox-badge");
+  const lbTitle = document.getElementById("lightbox-title");
+  const lbPrev = document.getElementById("lightbox-prev");
+  const lbNext = document.getElementById("lightbox-next");
+
+  let currentStep = 1;
+
+  function showStepImage(stepNum) {
+    currentStep = ((stepNum - 1 + TOTAL_STEPS) % TOTAL_STEPS) + 1;
+    const card = document.querySelector(`.step-card[data-step="${currentStep}"]`);
+    if (!card || !lbImg) return;
+
+    const img = card.querySelector(".step-img");
+    const hint = card.querySelector(".step-title-hint");
+
+    lbImg.src = img?.getAttribute("src") || "";
+    lbImg.alt = img?.getAttribute("alt") || `Bước ${currentStep}`;
+    if (lbBadge) lbBadge.textContent = `Bước ${currentStep} / ${TOTAL_STEPS}`;
+    if (lbTitle) lbTitle.textContent = hint?.textContent || "";
+  }
+
+  function openLightbox(stepNum) {
+    if (!lightbox) return;
+    showStepImage(stepNum);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-zoom-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const stepNum = Number(btn.getAttribute("data-zoom-step"));
+      openLightbox(stepNum);
+    });
+  });
+
+  document.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
+
+  lbPrev?.addEventListener("click", () => showStepImage(currentStep - 1));
+  lbNext?.addEventListener("click", () => showStepImage(currentStep + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showStepImage(currentStep - 1);
+    if (e.key === "ArrowRight") showStepImage(currentStep + 1);
+  });
+}
+
+/* =========================================
+   7. Copy Link for Safari
+========================================= */
+function initCopyLink() {
+  const copyBtn = document.getElementById("copy-link-btn");
+  copyBtn?.addEventListener("click", async () => {
+    const urlToCopy = window.location.protocol.startsWith("http")
+      ? window.location.href
+      : SITE_CONFIG.downloadUrl;
+
+    try {
+      await navigator.clipboard.writeText(urlToCopy);
+      showToast("Đã sao chép đường dẫn! Hãy dán vào Safari trên iPhone.");
+    } catch {
+      const temp = document.createElement("input");
+      temp.value = urlToCopy;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Đã sao chép đường dẫn!");
+    }
+  });
+}
+
+/* =========================================
+   8. Scroll to Top
+========================================= */
+function initScrollTop() {
+  const btn = document.getElementById("scroll-top");
+  if (!btn) return;
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("visible", window.scrollY > 380);
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* =========================================
+   9. Toast & Lightweight Confetti
+========================================= */
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+function launchConfetti() {
+  const colors = ["#FFB000", "#FFD166", "#22C55E", "#F97316", "#FFF3D4"];
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
+  const pieces = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 4.5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.2,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 130) {
+      requestAnimationFrame(tick);
+    } else {
+      canvas.remove();
+    }
+  }
+  requestAnimationFrame(tick);
+}
