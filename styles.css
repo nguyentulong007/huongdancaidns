@@ -1543,3 +1543,145 @@ main {
   border-radius: 13px;
   background: #fff;
 }
+
+
+/* =========================================
+   Christmas Snowfall & Festive Accents
+========================================= */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* Twinkling Fairy Lights along top edge */
+.xmas-lights {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  height: 11px;
+  padding: 0 12px;
+  overflow: hidden;
+  pointer-events: none;
+  border-bottom: 1px dashed rgba(150, 98, 0, 0.16);
+}
+
+.xmas-lights span {
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 60% 60%;
+  margin-top: 1px;
+  animation: xmasTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.xmas-lights span:nth-child(4n + 1) {
+  background: #EF4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.65);
+  animation-delay: 0s;
+}
+
+.xmas-lights span:nth-child(4n + 2) {
+  background: #FFB000;
+  box-shadow: 0 2px 8px rgba(255, 176, 0, 0.7);
+  animation-delay: 0.6s;
+}
+
+.xmas-lights span:nth-child(4n + 3) {
+  background: #16A34A;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.6);
+  animation-delay: 1.2s;
+}
+
+.xmas-lights span:nth-child(4n + 4) {
+  background: #38BDF8;
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.65);
+  animation-delay: 1.8s;
+}
+
+@keyframes xmasTwinkle {
+  0% { opacity: 0.42; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Santa Hat on Brand Logo */
+.brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -7px;
+  width: 24px;
+  height: 19px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+}
+
+/* Snow Toggle Button */
+.snow-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.snow-toggle.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #0284C7;
+}
+
+[data-theme="dark"] .snow-toggle.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.5);
+  color: #7DD3FC;
+}
+
+.snow-toggle:hover {
+  transform: rotate(20deg);
+  border-color: var(--amber);
+}
+
+/* Festive Hero Pill & Completion Greeting */
+.hero-pill.xmas-pill {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.09), var(--amber-soft), rgba(22, 163, 74, 0.1));
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+.xmas-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #B91C1C;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .xmas-greeting {
+  color: #FCA5A5;
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights span {
+    animation: none;
+  }
+}

@@ -11,10 +11,12 @@ const SITE_CONFIG = {
 const TOTAL_STEPS = 18;
 const STORAGE_KEY_DONE = "locket_dns_done_steps_v2";
 const STORAGE_KEY_THEME = "locket_dns_theme_v1";
+const STORAGE_KEY_SNOW = "locket_dns_snow_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
   initTheme();
+  initSnowfall();
   initProgressAndSteps();
   initPhaseObserver();
   initViewMode();
@@ -414,7 +416,7 @@ function showToast(message) {
 }
 
 function launchConfetti() {
-  const colors = ["#FFB000", "#FFD166", "#22C55E", "#F97316", "#FFF3D4"];
+  const colors = ["#DC2626", "#16A34A", "#FFB000", "#FFD166", "#FFFFFF"];
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;";
   canvas.width = window.innerWidth;
@@ -461,4 +463,147 @@ function launchConfetti() {
     }
   }
   requestAnimationFrame(tick);
+}
+
+
+/* =========================================
+   10. Christmas Snowfall Effect
+========================================= */
+function initSnowfall() {
+  const canvas = document.getElementById("snow-canvas");
+  const toggleBtn = document.getElementById("snow-toggle");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const saved = localStorage.getItem(STORAGE_KEY_SNOW);
+  let enabled = saved !== null ? saved === "on" : !prefersReduced;
+  let rafId = null;
+  let flakes = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function createFlakes() {
+    const count = window.innerWidth < 768 ? 32 : 56;
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.6 + Math.random() * 3.4,
+      vy: 0.55 + Math.random() * 1.15,
+      vx: (Math.random() - 0.5) * 0.4,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.35 + Math.random() * 0.65,
+      alpha: 0.45 + Math.random() * 0.5,
+      sparkle: Math.random() < 0.22,
+    }));
+  }
+
+  function draw() {
+    if (!enabled || document.hidden) {
+      rafId = null;
+      return;
+    }
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.phase += 0.015;
+      f.x += f.vx + Math.sin(f.phase) * f.sway;
+      f.y += f.vy;
+
+      if (f.y > h + 8) {
+        f.y = -8;
+        f.x = Math.random() * w;
+      }
+      if (f.x > w + 8) f.x = -8;
+      if (f.x < -8) f.x = w + 8;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+      if (isDark) {
+        ctx.fillStyle = f.sparkle
+          ? `rgba(255, 224, 130, ${f.alpha})`
+          : `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
+        ctx.shadowBlur = 4;
+      } else {
+        // Subtle frosty blue-white & warm gold flakes so they remain visible on cream bg
+        ctx.fillStyle = f.sparkle
+          ? `rgba(245, 168, 0, ${f.alpha * 0.65})`
+          : `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.15)})`;
+        ctx.shadowColor = "rgba(125, 185, 232, 0.72)";
+        ctx.shadowBlur = 5;
+      }
+
+      ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function updateUI() {
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("active", enabled);
+      toggleBtn.setAttribute("aria-pressed", String(enabled));
+    }
+    canvas.style.display = enabled ? "block" : "none";
+  }
+
+  function start() {
+    if (enabled && !rafId && !document.hidden) {
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  function stop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  resize();
+  createFlakes();
+  updateUI();
+  start();
+
+  window.addEventListener("resize", () => {
+    resize();
+    createFlakes();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    } else {
+      start();
+    }
+  });
+
+  toggleBtn?.addEventListener("click", () => {
+    enabled = !enabled;
+    localStorage.setItem(STORAGE_KEY_SNOW, enabled ? "on" : "off");
+    updateUI();
+    if (enabled) {
+      start();
+      showToast("Đã bật hiệu ứng tuyết rơi ❄️");
+    } else {
+      stop();
+      showToast("Đã tắt hiệu ứng tuyết rơi.");
+    }
+  });
 }
