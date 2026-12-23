@@ -247,10 +247,21 @@ code {
   transform: rotate(10deg);
 }
 
-.theme-toggle .icon-sun { display: none; }
-.theme-toggle .icon-moon { display: block; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
 
 /* Progress Bar Subheader */
 .progress-bar-wrap {
@@ -783,8 +794,15 @@ main {
 }
 
 @keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Step Card - Desktop 2-Column Balanced Split */
@@ -1524,24 +1542,6 @@ main {
     padding: 8px 11px;
     font-size: 12.5px;
   }
-}
-
-/* Wide (desktop-style) screenshot inside the frame */
-.phone-frame.is-wide {
-  max-width: 340px;
-  padding: 8px;
-  border-radius: 20px;
-}
-
-.phone-frame.is-wide .phone-notch {
-  display: none;
-}
-
-.phone-frame.is-wide .step-img {
-  aspect-ratio: auto;
-  object-fit: contain;
-  border-radius: 13px;
-  background: #fff;
 }
 
 
