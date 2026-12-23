@@ -8,8 +8,8 @@ const SITE_CONFIG = {
   downloadUrl: "https://kivoshop.xyz/Free.mobileconfig",
 };
 
-const TOTAL_STEPS = 15;
-const STORAGE_KEY_DONE = "locket_dns_done_steps_v1";
+const TOTAL_STEPS = 18;
+const STORAGE_KEY_DONE = "locket_dns_done_steps_v2";
 const STORAGE_KEY_THEME = "locket_dns_theme_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -110,7 +110,7 @@ function initProgressAndSteps() {
       renderProgressUI();
 
       if (!wasAllDone && completedSteps.size === TOTAL_STEPS) {
-        showToast("Tuyệt vời! Bạn đã hoàn thành đủ 15/15 bước!");
+        showToast("Tuyệt vời! Bạn đã hoàn thành đủ 18/18 bước!");
         launchConfetti();
       }
     });
@@ -208,7 +208,7 @@ function initViewMode() {
   let currentMode = "all";
   let activeStep = 1;
 
-  // Build 1..15 step selector dots
+  // Build 1..18 step selector dots
   if (focusDots) {
     for (let i = 1; i <= TOTAL_STEPS; i++) {
       const dot = document.createElement("button");
@@ -285,8 +285,8 @@ function initViewMode() {
       if (currentMode !== "focus") return;
       const href = link.getAttribute("href");
       if (href === "#phase-1") { e.preventDefault(); goToFocusStep(1); }
-      if (href === "#phase-2") { e.preventDefault(); goToFocusStep(3); }
-      if (href === "#phase-3") { e.preventDefault(); goToFocusStep(12); }
+      if (href === "#phase-2") { e.preventDefault(); goToFocusStep(6); }
+      if (href === "#phase-3") { e.preventDefault(); goToFocusStep(15); }
     });
   });
 }

@@ -1525,3 +1525,21 @@ main {
     font-size: 12.5px;
   }
 }
+
+/* Wide (desktop-style) screenshot inside the frame */
+.phone-frame.is-wide {
+  max-width: 340px;
+  padding: 8px;
+  border-radius: 20px;
+}
+
+.phone-frame.is-wide .phone-notch {
+  display: none;
+}
+
+.phone-frame.is-wide .step-img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 13px;
+  background: #fff;
+}

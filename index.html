@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFBF1" id="meta-theme-color">
   <title>Hướng dẫn cài đặt DNS · Locket Gold</title>
-  <meta name="description" content="Hướng dẫn chi tiết 15 bước cài hồ sơ DNS và bật tin cậy chứng chỉ Locket Gold trên iPhone, kèm ảnh minh họa sắc nét và theo dõi tiến độ từng bước.">
+  <meta name="description"
+    content="Hướng dẫn chi tiết 18 bước cài hồ sơ DNS và bật tin cậy chứng chỉ Locket Gold trên iPhone, kèm ảnh minh họa sắc nét và theo dõi tiến độ từng bước.">
 
   <!-- Favicon -->
   <link rel="icon" href="./assets/logo.webp" type="image/webp">
@@ -14,16 +16,20 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hướng dẫn cài đặt DNS · Locket Gold">
-  <meta property="og:description" content="15 bước cài hồ sơ DNS và bật tin cậy chứng chỉ trên iPhone trực quan, dễ làm trong 2 phút.">
+  <meta property="og:description"
+    content="18 bước cài hồ sơ DNS và bật tin cậy chứng chỉ trên iPhone trực quan, dễ làm trong 2 phút.">
   <meta property="og:locale" content="vi_VN">
 
   <!-- Google Fonts: Be Vietnam Pro (crisp Vietnamese UI) + Nunito (warm rounded headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
   <!-- Subtle ambient background glow -->
   <div class="bg-glow" aria-hidden="true"></div>
@@ -43,12 +49,30 @@
         <a class="nav-link" href="#faq">Hỏi đáp</a>
         <a class="nav-link" href="https://kivoshop.xyz/#pricing" data-config-link="pricingUrl">Bảng giá</a>
         <a class="nav-btn-ghost" href="https://kivoshop.xyz/" data-config-link="homeUrl">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
           <span>Trang chủ</span>
         </a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng tối" title="Chuyển sáng / tối">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng tối"
+          title="Chuyển sáng / tối">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
         </button>
       </div>
     </nav>
@@ -72,11 +96,12 @@
         </div>
 
         <div class="progress-status">
-          <span class="progress-label">Tiến độ: <strong id="progress-count">0/15</strong></span>
+          <span class="progress-label">Tiến độ: <strong id="progress-count">0/18</strong></span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
           </div>
-          <button type="button" class="reset-progress-btn" id="reset-progress" title="Đặt lại tiến độ" hidden>Đặt lại</button>
+          <button type="button" class="reset-progress-btn" id="reset-progress" title="Đặt lại tiến độ" hidden>Đặt
+            lại</button>
         </div>
       </div>
     </div>
@@ -86,52 +111,45 @@
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
         <span>Hướng dẫn chính thức · iOS / iPhone</span>
       </div>
 
       <h1 id="hero-title">Cài đặt DNS <span class="text-gradient">Locket Gold</span></h1>
       <p class="hero-subtitle">
-        Làm theo 15 bước trực quan có ảnh chụp màn hình thực tế để tải hồ sơ cấu hình DNS và bật tin cậy chứng chỉ trên iPhone chỉ trong 2 phút.
+        Làm theo 18 bước trực quan có ảnh chụp màn hình thực tế để tải hồ sơ cấu hình DNS và bật tin cậy chứng chỉ trên
+        iPhone chỉ trong 2 phút.
       </p>
 
       <!-- Quick Info Chips -->
       <div class="hero-meta">
         <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
           ~2 phút thực hiện
         </span>
         <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+            <path d="M12 18h.01" />
+          </svg>
           Hỗ trợ mọi dòng iPhone
         </span>
         <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          15 bước kèm ảnh nét
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          18 bước kèm ảnh nét
         </span>
-      </div>
-
-      <!-- Quick Action Banner -->
-      <div class="quick-start-card">
-        <div class="quick-start-info">
-          <div class="quick-start-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          </div>
-          <div>
-            <h2>Bắt đầu nhanh: Tải hồ sơ cấu hình DNS</h2>
-            <p><strong>Lưu ý quan trọng:</strong> Hãy mở trang này bằng trình duyệt <strong>Safari</strong> trên iPhone để hệ thống cho phép tải hồ sơ <code>.mobileconfig</code>.</p>
-          </div>
-        </div>
-        <div class="quick-start-actions">
-          <a class="btn primary" href="https://kivoshop.xyz/Free.mobileconfig" data-config-link="downloadUrl" target="_blank" rel="noopener noreferrer">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            <span>Tải hồ sơ DNS Free</span>
-          </a>
-          <button type="button" class="btn secondary" id="copy-link-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            <span>Sao chép link Safari</span>
-          </button>
-        </div>
       </div>
 
       <!-- 3-Phase Roadmap Summary -->
@@ -140,21 +158,21 @@
           <span class="roadmap-num">01</span>
           <div>
             <h3>Tải hồ sơ về máy</h3>
-            <p>Bước 1 – 2 · Thực hiện trên Safari</p>
+            <p>Bước 1 – 5 · Thực hiện trên Safari</p>
           </div>
         </a>
         <a href="#phase-2" class="roadmap-item">
           <span class="roadmap-num">02</span>
           <div>
             <h3>Cài đặt hồ sơ DNS</h3>
-            <p>Bước 3 – 11 · Trong ứng dụng Cài đặt</p>
+            <p>Bước 6 – 14 · Trong ứng dụng Cài đặt</p>
           </div>
         </a>
         <a href="#phase-3" class="roadmap-item">
           <span class="roadmap-num">03</span>
           <div>
             <h3>Bật tin cậy chứng chỉ</h3>
-            <p>Bước 12 – 15 · Hoàn tất kích hoạt</p>
+            <p>Bước 15 – 18 · Hoàn tất kích hoạt</p>
           </div>
         </a>
       </div>
@@ -163,11 +181,24 @@
       <div class="view-controls">
         <div class="view-switch" role="group" aria-label="Chế độ xem hướng dẫn">
           <button type="button" class="view-btn active" data-view="all">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
-            <span>Xem tất cả (15 bước)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" x2="21" y1="6" y2="6" />
+              <line x1="8" x2="21" y1="12" y2="12" />
+              <line x1="8" x2="21" y1="18" y2="18" />
+              <line x1="3" x2="3.01" y1="6" y2="6" />
+              <line x1="3" x2="3.01" y1="12" y2="12" />
+              <line x1="3" x2="3.01" y1="18" y2="18" />
+            </svg>
+            <span>Xem tất cả (18 bước)</span>
           </button>
           <button type="button" class="view-btn" data-view="focus">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 12h6"/><path d="m12 9 3 3-3 3"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 12h6" />
+              <path d="m12 9 3 3-3 3" />
+            </svg>
             <span>Từng bước một</span>
           </button>
         </div>
@@ -178,18 +209,24 @@
     <!-- Focus Mode Navigator (Visible only in Focus Mode) -->
     <div class="focus-nav" id="focus-nav" hidden>
       <button type="button" class="btn secondary focus-prev" id="focus-prev">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
         <span>Bước trước</span>
       </button>
       <div class="focus-dots" id="focus-dots" aria-label="Chọn nhanh bước"></div>
       <button type="button" class="btn primary focus-next" id="focus-next">
         <span>Bước tiếp theo</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
       </button>
     </div>
 
     <!-- Steps Flow -->
-    <section class="steps-flow" id="steps-flow" aria-label="Danh sách 15 bước cài đặt">
+    <section class="steps-flow" id="steps-flow" aria-label="Danh sách 18 bước cài đặt">
 
       <!-- PHASE 1 -->
       <div class="phase-header" id="phase-1" data-phase-section="1">
@@ -203,39 +240,37 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 1 / 15</span>
-              <span class="step-title-hint">Cho phép tải hồ sơ</span>
+              <span class="step-badge">Bước 1 / 18</span>
+              <span class="step-title-hint">Mở trang cài DNS</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">“Cho phép”</strong> trong hộp thoại tải hồ sơ.</h3>
-            <p class="step-desc">Trong Safari, khi hộp thoại “Trang web này đang cố gắng tải về một hồ sơ cấu hình” xuất hiện như ảnh minh họa, bạn hãy nhấn vào <strong>“Cho phép”</strong>.</p>
-
-            <div class="download-box">
-              <a class="download-btn" href="https://kivoshop.xyz/Free.mobileconfig" data-config-link="downloadUrl" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span>Tải hồ sơ DNS Free ↗</span>
-              </a>
-              <span class="download-hint">Nhấn nút trên bằng trình duyệt Safari để tải hồ sơ về iPhone</span>
-            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Cài DNS ngay”</strong> sau khi nâng cấp thành công.
+            </h3>
+            <p class="step-desc">Sau khi thanh toán xong, trang <strong>“Nâng cấp thành công!”</strong> hiện ra. Hãy mở
+              trang này bằng trình duyệt <strong>Safari</strong> trên iPhone rồi nhấn nút <strong>“Cài DNS
+                ngay”</strong>.</p>
           </div>
-
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="1" aria-pressed="false">
-              <span class="done-check" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
         </div>
-
         <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="1" aria-label="Phóng to ảnh Bước 1">
+          <button type="button" class="phone-frame is-wide" data-zoom-step="1" aria-label="Phóng to ảnh Bước 1">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_1.jpg?v=2" alt="Ảnh minh họa Bước 1: Cho phép tải hồ sơ" width="1290" height="2796" loading="eager" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-              Phóng to
-            </span>
+            <img src="./assets/step_1.jpg?v=3" alt="Ảnh minh họa Bước 1: Nhấn Cài DNS ngay" width="645" height="811"
+              loading="eager" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -245,15 +280,21 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 2 / 15</span>
-              <span class="step-title-hint">Đóng thông báo đã tải</span>
+              <span class="step-badge">Bước 2 / 18</span>
+              <span class="step-title-hint">Nhập tên người dùng Locket</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">“Đóng”</strong>.</h3>
-            <p class="step-desc">Khi thấy thông báo “Đã tải về hồ sơ”, nhấn <strong>“Đóng”</strong>. Tiếp theo bạn mở ứng dụng Cài đặt để bắt đầu cài hồ sơ vào máy.</p>
+            <h3 class="step-action">Nhập username Locket rồi nhấn <strong class="highlight">“Kiểm tra &amp; Duyệt
+                DNS”</strong>.</h3>
+            <p class="step-desc">Ở hộp thoại “Tải DNS theo UID”, nhập đúng <strong>username Locket đã nâng cấp</strong>
+              (ví dụ: <code>n.tulong007</code> hoặc <code>@n.tulong007</code>) rồi nhấn <strong>“Kiểm tra &amp; Duyệt
+                DNS”</strong> để hệ thống cấp đúng hồ sơ DNS riêng cho tài khoản của bạn.</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="2" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -261,8 +302,130 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="2" aria-label="Phóng to ảnh Bước 2">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_2.jpg?v=2" alt="Ảnh minh họa Bước 2: Đóng thông báo đã tải" width="1290" height="2796" loading="eager" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_2.jpg?v=3" alt="Ảnh minh họa Bước 2: Nhập username và kiểm tra duyệt DNS"
+              width="1290" height="2796" loading="eager" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="step-card" id="step-3" data-step="3" data-phase="1">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 3 / 18</span>
+              <span class="step-title-hint">Tải hồ sơ DNS</span>
+            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Tải hồ sơ DNS (.mobileconfig)”</strong>.</h3>
+            <p class="step-desc">Khi tài khoản hiện nhãn <strong>“✓ Đã duyệt”</strong> cùng UID và gói của bạn, nhấn nút
+              <strong>“Tải hồ sơ DNS (.mobileconfig)”</strong> màu đen để tải hồ sơ DNS riêng về iPhone.
+            </p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="3" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="3" aria-label="Phóng to ảnh Bước 3">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_3.jpg?v=3" alt="Ảnh minh họa Bước 3: Tải hồ sơ DNS mobileconfig" width="1290"
+              height="2796" loading="eager" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="step-card" id="step-4" data-step="4" data-phase="1">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 4 / 18</span>
+              <span class="step-title-hint">Cho phép tải hồ sơ</span>
+            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Cho phép”</strong> trong hộp thoại tải hồ sơ.</h3>
+            <p class="step-desc">Trong Safari, khi hộp thoại “Trang web này đang cố gắng tải về một hồ sơ cấu hình” xuất
+              hiện như ảnh minh họa, bạn hãy nhấn vào <strong>“Cho phép”</strong>.</p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="4" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="4" aria-label="Phóng to ảnh Bước 4">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_4.jpg?v=3" alt="Ảnh minh họa Bước 4: Cho phép tải hồ sơ" width="1290" height="2796"
+              loading="eager" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="step-card" id="step-5" data-step="5" data-phase="1">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 5 / 18</span>
+              <span class="step-title-hint">Đóng thông báo đã tải</span>
+            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Đóng”</strong>.</h3>
+            <p class="step-desc">Khi thấy thông báo “Đã tải về hồ sơ”, nhấn <strong>“Đóng”</strong>. Tiếp theo bạn mở
+              ứng dụng Cài đặt để bắt đầu cài hồ sơ vào máy.</p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="5" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="5" aria-label="Phóng to ảnh Bước 5">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_5.jpg?v=3" alt="Ảnh minh họa Bước 5: Đóng thông báo đã tải" width="1290"
+              height="2796" loading="eager" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -274,101 +437,24 @@
         <p>Tiến hành cài đặt hồ sơ cấu hình Locket Gold và kiểm tra trạng thái DNS.</p>
       </div>
 
-      <!-- STEP 3 -->
-      <article class="step-card" id="step-3" data-step="3" data-phase="2">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 3 / 15</span>
-              <span class="step-title-hint">Mở ứng dụng Cài đặt</span>
-            </div>
-            <h3 class="step-action">Mở ứng dụng <strong class="highlight">“Cài đặt”</strong>.</h3>
-            <p class="step-desc">Trên màn hình chính hoặc Thư viện ứng dụng của iPhone, nhấn mở ứng dụng <strong>“Cài đặt”</strong> (biểu tượng bánh răng).</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="3" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="3" aria-label="Phóng to ảnh Bước 3">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_3.jpg?v=2" alt="Ảnh minh họa Bước 3: Mở ứng dụng Cài đặt" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- STEP 4 -->
-      <article class="step-card" id="step-4" data-step="4" data-phase="2">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 4 / 15</span>
-              <span class="step-title-hint">Chọn Cài đặt chung</span>
-            </div>
-            <h3 class="step-action">Chọn <strong class="highlight">“Cài đặt chung”</strong>.</h3>
-            <p class="step-desc">Trong ứng dụng Cài đặt, cuộn xuống một chút và nhấn chọn dòng <strong>“Cài đặt chung”</strong>.</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="4" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="4" aria-label="Phóng to ảnh Bước 4">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_4.jpg?v=2" alt="Ảnh minh họa Bước 4: Chọn Cài đặt chung" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- STEP 5 -->
-      <article class="step-card" id="step-5" data-step="5" data-phase="2">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 5 / 15</span>
-              <span class="step-title-hint">Chọn Quản lý VPN &amp; thiết bị</span>
-            </div>
-            <h3 class="step-action">Chọn <strong class="highlight">“Quản lý VPN &amp; thiết bị”</strong>.</h3>
-            <p class="step-desc">Trong danh sách Cài đặt chung, cuộn xuống gần cuối và nhấn chọn <strong>“Quản lý VPN &amp; thiết bị”</strong>.</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="5" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="5" aria-label="Phóng to ảnh Bước 5">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_5.jpg?v=2" alt="Ảnh minh họa Bước 5: Chọn Quản lý VPN & thiết bị" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
       <!-- STEP 6 -->
       <article class="step-card" id="step-6" data-step="6" data-phase="2">
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 6 / 15</span>
-              <span class="step-title-hint">Chọn hồ sơ KIVO SHOP</span>
+              <span class="step-badge">Bước 6 / 18</span>
+              <span class="step-title-hint">Mở ứng dụng Cài đặt</span>
             </div>
-            <h3 class="step-action">Chọn hồ sơ <strong class="highlight">“KIVO SHOP”</strong>.</h3>
-            <p class="step-desc">Tại mục “Hồ sơ đã tải về”, nhấn vào dòng hồ sơ <strong>“KIVO SHOP”</strong> như vị trí được khoanh tròn.</p>
+            <h3 class="step-action">Mở ứng dụng <strong class="highlight">“Cài đặt”</strong>.</h3>
+            <p class="step-desc">Trên màn hình chính hoặc Thư viện ứng dụng của iPhone, nhấn mở ứng dụng <strong>“Cài
+                đặt”</strong> (biểu tượng bánh răng).</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="6" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -376,8 +462,15 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="6" aria-label="Phóng to ảnh Bước 6">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_6.jpg?v=2" alt="Ảnh minh họa Bước 6: Chọn hồ sơ KIVO SHOP" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_6.jpg?v=3" alt="Ảnh minh họa Bước 6: Mở ứng dụng Cài đặt" width="1290" height="2796"
+              loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -387,15 +480,19 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 7 / 15</span>
-              <span class="step-title-hint">Cài đặt hồ sơ</span>
+              <span class="step-badge">Bước 7 / 18</span>
+              <span class="step-title-hint">Chọn Cài đặt chung</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">“Cài đặt”</strong> ở góc trên bên phải.</h3>
-            <p class="step-desc">Màn hình “Cài đặt hồ sơ” xuất hiện, nhấn nút <strong>“Cài đặt”</strong> ở góc trên bên phải (nếu máy có mật khẩu, hãy nhập mật mã mở khóa iPhone).</p>
+            <h3 class="step-action">Chọn <strong class="highlight">“Cài đặt chung”</strong>.</h3>
+            <p class="step-desc">Trong ứng dụng Cài đặt, cuộn xuống một chút và nhấn chọn dòng <strong>“Cài đặt
+                chung”</strong>.</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="7" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -403,8 +500,15 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="7" aria-label="Phóng to ảnh Bước 7">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_7.jpg?v=2" alt="Ảnh minh họa Bước 7: Cài đặt hồ sơ" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_7.jpg?v=3" alt="Ảnh minh họa Bước 7: Chọn Cài đặt chung" width="1290" height="2796"
+              loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -414,15 +518,19 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 8 / 15</span>
-              <span class="step-title-hint">Xác nhận cảnh báo cài đặt</span>
+              <span class="step-badge">Bước 8 / 18</span>
+              <span class="step-title-hint">Chọn Quản lý VPN &amp; thiết bị</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">“Cài đặt”</strong> ở góc trên bên phải.</h3>
-            <p class="step-desc">Màn hình cảnh báo về máy chủ Cài đặt DNS xuất hiện, tiếp tục nhấn nút <strong>“Cài đặt”</strong> ở góc trên cùng bên phải.</p>
+            <h3 class="step-action">Chọn <strong class="highlight">“Quản lý VPN &amp; thiết bị”</strong>.</h3>
+            <p class="step-desc">Trong danh sách Cài đặt chung, cuộn xuống gần cuối và nhấn chọn <strong>“Quản lý VPN
+                &amp; thiết bị”</strong>.</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="8" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -430,8 +538,15 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="8" aria-label="Phóng to ảnh Bước 8">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_8.jpg?v=2" alt="Ảnh minh họa Bước 8: Xác nhận cảnh báo cài đặt" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_8.jpg?v=3" alt="Ảnh minh họa Bước 8: Chọn Quản lý VPN & thiết bị" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -441,15 +556,19 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 9 / 15</span>
-              <span class="step-title-hint">Xác nhận Cài đặt lần cuối</span>
+              <span class="step-badge">Bước 9 / 18</span>
+              <span class="step-title-hint">Chọn hồ sơ KIVO SHOP</span>
             </div>
-            <h3 class="step-action">Nhấn nút <strong class="highlight">“Cài đặt”</strong> để xác nhận.</h3>
-            <p class="step-desc">Trong hộp thoại xác nhận “Cài đặt hồ sơ” hiện lên trên màn hình, nhấn nút <strong>“Cài đặt”</strong>.</p>
+            <h3 class="step-action">Chọn hồ sơ <strong class="highlight">“KIVO SHOP”</strong>.</h3>
+            <p class="step-desc">Tại mục “Hồ sơ đã tải về”, nhấn vào dòng hồ sơ <strong>“KIVO SHOP”</strong> như vị trí
+              được khoanh tròn.</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="9" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -457,8 +576,15 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="9" aria-label="Phóng to ảnh Bước 9">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_9.jpg?v=2" alt="Ảnh minh họa Bước 9: Xác nhận Cài đặt lần cuối" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_9.jpg?v=3" alt="Ảnh minh họa Bước 9: Chọn hồ sơ KIVO SHOP" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -468,15 +594,19 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 10 / 15</span>
-              <span class="step-title-hint">Hoàn tất cài đặt hồ sơ</span>
+              <span class="step-badge">Bước 10 / 18</span>
+              <span class="step-title-hint">Cài đặt hồ sơ</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">dấu tích (✓)</strong> ở góc trên bên phải.</h3>
-            <p class="step-desc">Khi màn hình chuyển sang trạng thái “Đã cài đặt hồ sơ”, nhấn biểu tượng dấu tích <strong>(✓)</strong> (hoặc “Xong”) ở góc trên bên phải.</p>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Cài đặt”</strong> ở góc trên bên phải.</h3>
+            <p class="step-desc">Màn hình “Cài đặt hồ sơ” xuất hiện, nhấn nút <strong>“Cài đặt”</strong> ở góc trên bên
+              phải (nếu máy có mật khẩu, hãy nhập mật mã mở khóa iPhone).</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="10" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -484,8 +614,15 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="10" aria-label="Phóng to ảnh Bước 10">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_10.jpg?v=2" alt="Ảnh minh họa Bước 10: Hoàn tất cài đặt hồ sơ" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_10.jpg?v=3" alt="Ảnh minh họa Bước 10: Cài đặt hồ sơ" width="1290" height="2796"
+              loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -495,15 +632,19 @@
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 11 / 15</span>
-              <span class="step-title-hint">Kiểm tra trạng thái DNS</span>
+              <span class="step-badge">Bước 11 / 18</span>
+              <span class="step-title-hint">Xác nhận cảnh báo cài đặt</span>
             </div>
-            <h3 class="step-action">Kiểm tra mục DNS hiện <strong class="highlight">“Nhiều”</strong> và hồ sơ <strong class="highlight">“KIVO SHOP”</strong>, rồi quay lại.</h3>
-            <p class="step-desc">Màn hình Quản lý VPN &amp; thiết bị hiển thị <strong>“DNS: Nhiều”</strong> cùng hồ sơ cấu hình <strong>“KIVO SHOP”</strong> là đạt. Sau đó nhấn nút <strong>(&lt;)</strong> ở góc trên trái để quay về Cài đặt chung.</p>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Cài đặt”</strong> ở góc trên bên phải.</h3>
+            <p class="step-desc">Màn hình cảnh báo về máy chủ Cài đặt DNS xuất hiện, tiếp tục nhấn nút <strong>“Cài
+                đặt”</strong> ở góc trên cùng bên phải.</p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="11" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -511,8 +652,134 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="11" aria-label="Phóng to ảnh Bước 11">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_11.jpg?v=2" alt="Ảnh minh họa Bước 11: Kiểm tra trạng thái DNS" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_11.jpg?v=3" alt="Ảnh minh họa Bước 11: Xác nhận cảnh báo cài đặt" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 12 -->
+      <article class="step-card" id="step-12" data-step="12" data-phase="2">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 12 / 18</span>
+              <span class="step-title-hint">Xác nhận Cài đặt lần cuối</span>
+            </div>
+            <h3 class="step-action">Nhấn nút <strong class="highlight">“Cài đặt”</strong> để xác nhận.</h3>
+            <p class="step-desc">Trong hộp thoại xác nhận “Cài đặt hồ sơ” hiện lên trên màn hình, nhấn nút <strong>“Cài
+                đặt”</strong>.</p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="12" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="12" aria-label="Phóng to ảnh Bước 12">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_12.jpg?v=3" alt="Ảnh minh họa Bước 12: Xác nhận Cài đặt lần cuối" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 13 -->
+      <article class="step-card" id="step-13" data-step="13" data-phase="2">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 13 / 18</span>
+              <span class="step-title-hint">Hoàn tất cài đặt hồ sơ</span>
+            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">dấu tích (✓)</strong> ở góc trên bên phải.</h3>
+            <p class="step-desc">Khi màn hình chuyển sang trạng thái “Đã cài đặt hồ sơ”, nhấn biểu tượng dấu tích
+              <strong>(✓)</strong> (hoặc “Xong”) ở góc trên bên phải.
+            </p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="13" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="13" aria-label="Phóng to ảnh Bước 13">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_13.jpg?v=3" alt="Ảnh minh họa Bước 13: Hoàn tất cài đặt hồ sơ" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 14 -->
+      <article class="step-card" id="step-14" data-step="14" data-phase="2">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 14 / 18</span>
+              <span class="step-title-hint">Kiểm tra trạng thái DNS</span>
+            </div>
+            <h3 class="step-action">Kiểm tra mục DNS hiện <strong class="highlight">“KIVO SHOP (DoH)”</strong> và hồ sơ
+              <strong class="highlight">“KIVO SHOP”</strong>, rồi quay lại.
+            </h3>
+            <p class="step-desc">Màn hình Quản lý VPN, DNS &amp; Thiết bị hiển thị <strong>“DNS: KIVO SHOP
+                (DoH)”</strong> cùng hồ sơ
+              cấu hình <strong>“KIVO SHOP”</strong> là đạt. Sau đó nhấn nút <strong>(&lt;)</strong> ở góc trên trái để
+              quay về Cài đặt chung.</p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="14" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="14" aria-label="Phóng to ảnh Bước 14">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_14.jpg?v=4" alt="Ảnh minh họa Bước 14: Kiểm tra trạng thái DNS" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -524,109 +791,24 @@
         <p>Bước cuối cùng rất quan trọng để Locket Gold hoạt động ổn định trên máy.</p>
       </div>
 
-      <!-- STEP 12 -->
-      <article class="step-card" id="step-12" data-step="12" data-phase="3">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 12 / 15</span>
-              <span class="step-title-hint">Chọn mục Giới thiệu</span>
-            </div>
-            <h3 class="step-action">Chọn <strong class="highlight">“Giới thiệu”</strong>.</h3>
-            <p class="step-desc">Tại màn hình Cài đặt chung, nhấn chọn dòng đầu tiên là <strong>“Giới thiệu”</strong>.</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="12" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="12" aria-label="Phóng to ảnh Bước 12">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_12.jpg?v=2" alt="Ảnh minh họa Bước 12: Chọn mục Giới thiệu" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- STEP 13 -->
-      <article class="step-card" id="step-13" data-step="13" data-phase="3">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 13 / 15</span>
-              <span class="step-title-hint">Mở Cài đặt tin cậy chứng nhận</span>
-            </div>
-            <h3 class="step-action">Chọn <strong class="highlight">“Cài đặt tin cậy chứng nhận”</strong>.</h3>
-            <p class="step-desc">Trong màn hình Giới thiệu, cuộn xuống dưới cùng và nhấn chọn dòng <strong>“Cài đặt tin cậy chứng nhận”</strong>.</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="13" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="13" aria-label="Phóng to ảnh Bước 13">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_13.jpg?v=2" alt="Ảnh minh họa Bước 13: Mở Cài đặt tin cậy chứng nhận" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- STEP 14 -->
-      <article class="step-card" id="step-14" data-step="14" data-phase="3">
-        <div class="step-body">
-          <div class="step-top">
-            <div class="step-badge-row">
-              <span class="step-badge">Bước 14 / 15</span>
-              <span class="step-title-hint">Bật tin cậy chứng nhận</span>
-            </div>
-            <h3 class="step-action">Gạt bật công tắc <strong class="highlight">“LocketGold”</strong> và <strong class="highlight">“Spotify MITM CA”</strong>.</h3>
-            <p class="step-desc">Tại phần “Bật tin cậy đầy đủ cho chứng nhận gốc”, gạt bật công tắc bên cạnh <strong>“LocketGold”</strong> (và <strong>“Spotify MITM CA”</strong>) sang màu xanh lá.</p>
-          </div>
-          <div class="step-footer">
-            <button type="button" class="done-toggle" data-toggle-step="14" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="done-label">Đánh dấu đã xong</span>
-            </button>
-          </div>
-        </div>
-        <div class="step-media">
-          <button type="button" class="phone-frame" data-zoom-step="14" aria-label="Phóng to ảnh Bước 14">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_14.jpg?v=2" alt="Ảnh minh họa Bước 14: Bật tin cậy chứng nhận LocketGold" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
-          </button>
-        </div>
-      </article>
-
       <!-- STEP 15 -->
       <article class="step-card" id="step-15" data-step="15" data-phase="3">
         <div class="step-body">
           <div class="step-top">
             <div class="step-badge-row">
-              <span class="step-badge">Bước 15 / 15</span>
-              <span class="step-title-hint">Xác nhận tin cậy hoàn tất</span>
+              <span class="step-badge">Bước 15 / 18</span>
+              <span class="step-title-hint">Chọn mục Giới thiệu</span>
             </div>
-            <h3 class="step-action">Nhấn <strong class="highlight">“Tiếp tục”</strong> để hoàn tất.</h3>
-            <p class="step-desc">Hộp thoại “Chứng nhận gốc” xuất hiện cảnh báo, nhấn <strong>“Tiếp tục”</strong>. Công tắc chuyển màu xanh lá là bạn đã cài đặt Locket Gold thành công!</p>
-            <div class="step-note" role="note">
-              <div class="step-note-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-              </div>
-              <div class="step-note-content">
-                <strong>Lưu ý quan trọng:</strong> Sau khi cài xong, hãy <strong>xóa ứng dụng Locket và tải lại</strong>, sau đó vào app <strong>cho phép hết</strong> các quyền rồi <strong>vuốt thoát Locket ra và vào lại</strong> để kích hoạt Locket Gold.
-              </div>
-            </div>
+            <h3 class="step-action">Chọn <strong class="highlight">“Giới thiệu”</strong>.</h3>
+            <p class="step-desc">Tại màn hình Cài đặt chung, nhấn chọn dòng đầu tiên là <strong>“Giới thiệu”</strong>.
+            </p>
           </div>
           <div class="step-footer">
             <button type="button" class="done-toggle" data-toggle-step="15" aria-pressed="false">
-              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
               <span class="done-label">Đánh dấu đã xong</span>
             </button>
           </div>
@@ -634,8 +816,146 @@
         <div class="step-media">
           <button type="button" class="phone-frame" data-zoom-step="15" aria-label="Phóng to ảnh Bước 15">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/step_15.jpg?v=2" alt="Ảnh minh họa Bước 15: Xác nhận tin cậy hoàn tất" width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
-            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Phóng to</span>
+            <img src="./assets/step_15.jpg?v=3" alt="Ảnh minh họa Bước 15: Chọn mục Giới thiệu" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 16 -->
+      <article class="step-card" id="step-16" data-step="16" data-phase="3">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 16 / 18</span>
+              <span class="step-title-hint">Mở Cài đặt tin cậy chứng nhận</span>
+            </div>
+            <h3 class="step-action">Chọn <strong class="highlight">“Cài đặt tin cậy chứng nhận”</strong>.</h3>
+            <p class="step-desc">Trong màn hình Giới thiệu, cuộn xuống dưới cùng và nhấn chọn dòng <strong>“Cài đặt tin
+                cậy chứng nhận”</strong>.</p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="16" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="16" aria-label="Phóng to ảnh Bước 16">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_16.jpg?v=3" alt="Ảnh minh họa Bước 16: Mở Cài đặt tin cậy chứng nhận" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 17 -->
+      <article class="step-card" id="step-17" data-step="17" data-phase="3">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 17 / 18</span>
+              <span class="step-title-hint">Bật tin cậy chứng nhận</span>
+            </div>
+            <h3 class="step-action">Gạt bật công tắc <strong class="highlight">“LocketGold”</strong> và <strong
+                class="highlight">“Spotify MITM CA”</strong>.</h3>
+            <p class="step-desc">Tại phần “Bật tin cậy đầy đủ cho chứng nhận gốc”, gạt bật công tắc bên cạnh
+              <strong>“LocketGold”</strong> (và <strong>“Spotify MITM CA”</strong>) sang màu xanh lá.
+            </p>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="17" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="17" aria-label="Phóng to ảnh Bước 17">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_17.jpg?v=3" alt="Ảnh minh họa Bước 17: Bật tin cậy chứng nhận LocketGold"
+              width="1290" height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 18 -->
+      <article class="step-card" id="step-18" data-step="18" data-phase="3">
+        <div class="step-body">
+          <div class="step-top">
+            <div class="step-badge-row">
+              <span class="step-badge">Bước 18 / 18</span>
+              <span class="step-title-hint">Xác nhận tin cậy hoàn tất</span>
+            </div>
+            <h3 class="step-action">Nhấn <strong class="highlight">“Tiếp tục”</strong> để hoàn tất.</h3>
+            <p class="step-desc">Hộp thoại “Chứng nhận gốc” xuất hiện cảnh báo, nhấn <strong>“Tiếp tục”</strong>. Công
+              tắc chuyển màu xanh lá là bạn đã cài đặt Locket Gold thành công!</p>
+            <div class="step-note" role="note">
+              <div class="step-note-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" x2="12" y1="8" y2="12" />
+                  <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+              </div>
+              <div class="step-note-content">
+                <strong>Lưu ý quan trọng:</strong> Sau khi cài xong, hãy <strong>xóa ứng dụng Locket và tải
+                  lại</strong>, sau đó vào app <strong>cho phép hết</strong> các quyền rồi <strong>vuốt thoát Locket ra
+                  và vào lại</strong> để kích hoạt Locket Gold.
+              </div>
+            </div>
+          </div>
+          <div class="step-footer">
+            <button type="button" class="done-toggle" data-toggle-step="18" aria-pressed="false">
+              <span class="done-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+              <span class="done-label">Đánh dấu đã xong</span>
+            </button>
+          </div>
+        </div>
+        <div class="step-media">
+          <button type="button" class="phone-frame" data-zoom-step="18" aria-label="Phóng to ảnh Bước 18">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/step_18.jpg?v=3" alt="Ảnh minh họa Bước 18: Xác nhận tin cậy hoàn tất" width="1290"
+              height="2796" loading="lazy" decoding="async" class="step-img">
+            <span class="zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>Phóng to</span>
           </button>
         </div>
       </article>
@@ -644,18 +964,28 @@
     <!-- Completion Card -->
     <section class="completion-card" aria-labelledby="done-title">
       <div class="completion-icon" aria-hidden="true">
-        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
       </div>
       <h2 id="done-title">Hoàn tất cài đặt!</h2>
       <p>
-        Bạn đã hoàn thành đủ 15 bước cấu hình DNS và bật tin cậy chứng chỉ. Đừng quên <strong>xóa Locket tải lại</strong>, vào app <strong>cho phép hết</strong> rồi <strong>vuốt Locket ra vào lại</strong> để tận hưởng trọn vẹn đặc quyền Locket Gold!
+        Bạn đã hoàn thành đủ 18 bước cấu hình DNS và bật tin cậy chứng chỉ. Đừng quên <strong>xóa Locket tải
+          lại</strong>, vào app <strong>cho phép hết</strong> rồi <strong>vuốt Locket ra vào lại</strong> để tận hưởng
+        trọn vẹn đặc quyền Locket Gold!
       </p>
       <div class="completion-actions">
         <a class="btn primary" href="https://kivoshop.xyz/" data-config-link="homeUrl">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
           <span>Về Trang chủ</span>
         </a>
-        <a class="btn secondary" href="https://kivoshop.xyz/#pricing" data-config-link="pricingUrl">Xem bảng giá gói VIP</a>
+        <a class="btn secondary" href="https://kivoshop.xyz/#pricing" data-config-link="pricingUrl">Xem bảng giá gói
+          VIP</a>
       </div>
     </section>
 
@@ -670,41 +1000,62 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>
-            <span>Nhấn nút tải hồ sơ nhưng không hiện thông báo “Cho phép”?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <span>Không hiện thông báo “Cho phép” khi tải hồ sơ?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </summary>
           <div class="faq-answer">
-            iOS chỉ cho phép cài đặt hồ sơ <code>.mobileconfig</code> trực tiếp từ trình duyệt <strong>Safari</strong>. Nếu bạn đang mở link từ Zalo, Facebook, Messenger, TikTok hoặc Chrome, hãy nhấn nút <strong>“Sao chép link Safari”</strong> ở đầu trang rồi dán vào Safari để tải lại.
+            iOS chỉ cho phép cài đặt hồ sơ <code>.mobileconfig</code> trực tiếp từ trình duyệt <strong>Safari</strong>.
+            Nếu bạn đang mở link từ Zalo, Facebook, Messenger, TikTok hoặc Chrome, hãy sao chép đường dẫn trang này rồi
+            dán vào Safari để tải lại.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span>Không thấy mục “Hồ sơ đã tải về” trong Quản lý VPN &amp; thiết bị?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </summary>
           <div class="faq-answer">
-            Hồ sơ tải về trên iPhone sẽ tự động xóa nếu bạn chưa cài trong khoảng 8 phút. Hãy quay lại <strong>Bước 1</strong> trên Safari để tải lại hồ sơ và mở <strong>Cài đặt</strong> ngay sau khi nhấn “Đóng”.
+            Hồ sơ tải về trên iPhone sẽ tự động xóa nếu bạn chưa cài trong khoảng 8 phút. Hãy quay lại <strong>Bước
+              1</strong> trên Safari để tải lại hồ sơ (nhập lại username và nhấn “Tải hồ sơ DNS”) và mở <strong>Cài
+              đặt</strong> ngay sau khi nhấn “Đóng”.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span>Đã cài xong nhưng mở Locket vẫn chưa thấy lên Gold?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </summary>
           <div class="faq-answer">
-            Hãy kiểm tra lại 2 mục: (1) Trong <strong>Quản lý VPN &amp; thiết bị</strong> đã có hồ sơ <strong>KIVO SHOP</strong> và mục <strong>DNS</strong> đã chuyển sang <strong>Nhiều</strong> chưa; (2) Trong <strong>Giới thiệu → Cài đặt tin cậy chứng nhận</strong> đã gạt xanh công tắc <strong>LocketGold</strong> chưa. Sau đó vuốt tắt hẳn app Locket khỏi đa nhiệm rồi mở lại.
+            Hãy kiểm tra lại 2 mục: (1) Trong <strong>Quản lý VPN, DNS &amp; Thiết bị</strong> đã có hồ sơ <strong>KIVO
+              SHOP</strong> và mục <strong>DNS</strong> đã chuyển sang <strong>KIVO SHOP (DoH)</strong> chưa; (2) Trong
+            <strong>Giới thiệu → Cài đặt tin cậy chứng nhận</strong> đã gạt xanh công tắc <strong>LocketGold</strong>
+            chưa. Sau đó vuốt tắt hẳn app Locket khỏi đa nhiệm rồi mở lại.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span>Làm sao để gỡ hồ sơ DNS khi không muốn dùng nữa?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </summary>
           <div class="faq-answer">
-            Vào <strong>Cài đặt → Cài đặt chung → Quản lý VPN &amp; thiết bị</strong>, chọn hồ sơ <strong>KIVO SHOP</strong> và nhấn <strong>Xóa hồ sơ</strong> (nhập mật mã nếu được hỏi). DNS của máy sẽ tự động quay về mặc định.
+            Vào <strong>Cài đặt → Cài đặt chung → Quản lý VPN &amp; thiết bị</strong>, chọn hồ sơ <strong>KIVO
+              SHOP</strong> và nhấn <strong>Xóa hồ sơ</strong> (nhập mật mã nếu được hỏi). DNS của máy sẽ tự động quay
+            về mặc định.
           </div>
         </details>
       </div>
@@ -733,21 +1084,31 @@
     <div class="lightbox-content">
       <div class="lightbox-header">
         <div class="lightbox-caption">
-          <span class="lightbox-badge" id="lightbox-badge">Bước 1 / 15</span>
+          <span class="lightbox-badge" id="lightbox-badge">Bước 1 / 18</span>
           <span class="lightbox-title" id="lightbox-title">Cho phép tải hồ sơ</span>
         </div>
         <button type="button" class="lightbox-close" data-lightbox-close aria-label="Đóng">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
 
       <div class="lightbox-stage">
         <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Ảnh trước">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
         </button>
         <img id="lightbox-img" src="" alt="">
         <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Ảnh tiếp theo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
         </button>
       </div>
     </div>
@@ -758,9 +1119,13 @@
 
   <!-- Scroll to Top Button -->
   <button type="button" class="scroll-top" id="scroll-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
   </button>
 
   <script src="./app.js"></script>
 </body>
+
 </html>
