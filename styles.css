@@ -145,8 +145,8 @@ code {
   top: 0;
   z-index: 60;
   background: var(--bg-nav);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -885,8 +885,8 @@ main {
   padding: 1px 8px;
   border-radius: 8px;
   font-weight: 900;
-  box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .step-action .highlight-danger {
@@ -1602,8 +1602,15 @@ main {
 }
 
 @keyframes xmasTwinkle {
-  0% { opacity: 0.42; transform: scale(0.9); }
-  100% { opacity: 1; transform: scale(1.08); }
+  0% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
 /* Santa Hat on Brand Logo */
@@ -1683,5 +1690,294 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .xmas-lights span {
     animation: none;
+  }
+}
+
+
+/* =========================================
+   Delete Old DNS & Update New DNS Section
+========================================= */
+.update-dns-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--bg-elevated);
+  border: 1.5px dashed var(--amber);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.update-dns-jump:hover {
+  transform: translateY(-1px);
+  border-style: solid;
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+.update-jump-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--amber);
+  color: #231907;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.update-dns-section {
+  margin-top: 52px;
+}
+
+.update-dns-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.update-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.update-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.update-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.update-step-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--amber);
+  color: #231907;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-amber);
+  margin-top: 2px;
+}
+
+.update-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-step-body h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.update-step-body p {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.update-link-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.update-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  transition: opacity 0.15s ease;
+}
+
+.update-back-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .update-dns-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .update-step {
+    gap: 12px;
+  }
+
+  .update-link-box .btn {
+    width: 100%;
+  }
+}
+
+
+
+/* =========================================
+   Delete Old DNS & Update New DNS Section
+========================================= */
+.update-dns-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--bg-elevated);
+  border: 1.5px dashed var(--amber);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.update-dns-jump:hover {
+  transform: translateY(-1px);
+  border-style: solid;
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+.update-jump-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--amber);
+  color: #231907;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.update-dns-section {
+  margin-top: 52px;
+}
+
+.update-dns-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.update-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.update-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.update-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.update-step-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--amber);
+  color: #231907;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-amber);
+  margin-top: 2px;
+}
+
+.update-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-step-body h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.update-step-body p {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.update-link-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.update-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  transition: opacity 0.15s ease;
+}
+
+.update-back-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .update-dns-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .update-step {
+    gap: 12px;
+  }
+
+  .update-link-box .btn {
+    width: 100%;
   }
 }

@@ -6,6 +6,7 @@ const SITE_CONFIG = {
   homeUrl: "https://kivoshop.xyz/",
   pricingUrl: "https://kivoshop.xyz/#pricing",
   downloadUrl: "https://kivoshop.xyz/Free.mobileconfig",
+  updateDnsUrl: "https://kivoshop.xyz/?tai-dns=1",
 };
 
 const TOTAL_STEPS = 18;
@@ -359,24 +360,35 @@ function initLightbox() {
    7. Copy Link for Safari
 ========================================= */
 function initCopyLink() {
-  const copyBtn = document.getElementById("copy-link-btn");
-  copyBtn?.addEventListener("click", async () => {
-    const urlToCopy = window.location.protocol.startsWith("http")
-      ? window.location.href
-      : SITE_CONFIG.downloadUrl;
-
+  async function copyText(text, successMsg) {
     try {
-      await navigator.clipboard.writeText(urlToCopy);
-      showToast("Đã sao chép đường dẫn! Hãy dán vào Safari trên iPhone.");
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
     } catch {
       const temp = document.createElement("input");
-      temp.value = urlToCopy;
+      temp.value = text;
       document.body.appendChild(temp);
       temp.select();
       document.execCommand("copy");
       document.body.removeChild(temp);
-      showToast("Đã sao chép đường dẫn!");
+      showToast(successMsg);
     }
+  }
+
+  const copyBtn = document.getElementById("copy-link-btn");
+  copyBtn?.addEventListener("click", () => {
+    const urlToCopy = window.location.protocol.startsWith("http")
+      ? window.location.href
+      : SITE_CONFIG.homeUrl;
+    copyText(urlToCopy, "Đã sao chép đường dẫn! Hãy dán vào Safari trên iPhone.");
+  });
+
+  const copyUpdateBtn = document.getElementById("copy-update-dns-btn");
+  copyUpdateBtn?.addEventListener("click", () => {
+    copyText(
+      SITE_CONFIG.updateDnsUrl,
+      "Đã sao chép link kivoshop.xyz/?tai-dns=1! Hãy dán vào Safari."
+    );
   });
 }
 
