@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLightbox();
   initCopyLink();
   initScrollTop();
+  initTour();
 });
 
 /* =========================================
@@ -617,5 +618,196 @@ function initSnowfall() {
       stop();
       showToast("Đã tắt hiệu ứng tuyết rơi.");
     }
+  });
+}
+
+
+/* =========================================
+   11. Interactive Spotlight Website Tour
+========================================= */
+function initTour() {
+  const startBtn = document.getElementById("start-tour-btn");
+  const root = document.getElementById("tour-root");
+  const backdrop = document.getElementById("tour-backdrop");
+  const spotlight = document.getElementById("tour-spotlight");
+  const popover = document.getElementById("tour-popover");
+  const arrow = document.getElementById("tour-arrow");
+  const titleEl = document.getElementById("tour-title");
+  const descEl = document.getElementById("tour-desc");
+  const counterEl = document.getElementById("tour-counter");
+  const prevBtn = document.getElementById("tour-prev");
+  const nextBtn = document.getElementById("tour-next");
+  const closeBtn = document.getElementById("tour-close");
+
+  if (!startBtn || !root || !spotlight || !popover) return;
+
+  const tourSteps = [
+    {
+      selector: ".progress-bar-wrap",
+      title: "Bước 1 · Chuyển nhanh giai đoạn & tiến độ",
+      desc: "Bấm vào 3 giai đoạn (Tải hồ sơ · Cài DNS · Tin cậy) để nhảy tới đúng mục cần xem và theo dõi số bước bạn đã làm xong.",
+      pad: 6,
+    },
+    {
+      selector: ".update-dns-jump",
+      title: "Bước 2 · Xóa DNS cũ & cập nhật DNS mới",
+      desc: "Nếu máy bạn từng cài DNS cũ trước đó, bấm nhanh vào đây để xem hướng dẫn gỡ DNS cũ và tải hồ sơ mới tại kivoshop.xyz/?tai-dns=1.",
+      pad: 8,
+    },
+    {
+      selector: ".view-switch",
+      title: "Bước 3 · Đổi chế độ xem hướng dẫn",
+      desc: "Chọn “Xem tất cả (18 bước)” để cuộn mượt toàn bộ, hoặc “Từng bước một” để tập trung làm từng thao tác gọn gàng trên điện thoại.",
+      pad: 8,
+    },
+    {
+      selector: "#step-1 .phone-frame",
+      title: "Bước 4 · Nhấn vào ảnh để phóng to",
+      desc: "Mỗi bước đều có ảnh chụp iPhone thực tế. Bấm trực tiếp vào ảnh để phóng to toàn màn hình cho dễ nhìn từng nút bấm.",
+      pad: 8,
+    },
+    {
+      selector: "#step-1 .done-toggle",
+      title: "Bước 5 · Đánh dấu bước đã làm xong",
+      desc: "Làm xong bước nào, bấm nút này để tích xanh lưu tiến độ (tự nhớ kể cả khi đóng trình duyệt) để không bị nhầm bước.",
+      pad: 8,
+    },
+    {
+      selector: "#update-dns .update-dns-card",
+      title: "Bước 6 · Cập nhật DNS & Hỏi đáp lỗi thường gặp",
+      desc: "Cuối trang có sẵn hướng dẫn xóa DNS cũ, link tải lại DNS mới và mục Hỏi đáp xử lý nhanh nếu gặp sự cố khi cài.",
+      pad: 8,
+    },
+  ];
+
+  let active = false;
+  let idx = 0;
+  let scrollTimer = null;
+
+  function ensureAllViewMode() {
+    const allBtn = document.querySelector('.view-btn[data-view="all"]');
+    const flow = document.getElementById("steps-flow");
+    if (flow?.classList.contains("focus-mode") && allBtn) {
+      allBtn.click();
+    }
+  }
+
+  function positionCurrent() {
+    if (!active) return;
+    const step = tourSteps[idx];
+    const target = document.querySelector(step.selector);
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const pad = step.pad ?? 8;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const top = Math.max(8, rect.top - pad);
+    const left = Math.max(8, rect.left - pad);
+    const width = Math.min(vw - left - 8, rect.width + pad * 2);
+    const height = Math.min(vh - top - 8, rect.height + pad * 2);
+
+    spotlight.style.top = `${top}px`;
+    spotlight.style.left = `${left}px`;
+    spotlight.style.width = `${width}px`;
+    spotlight.style.height = `${height}px`;
+
+    // Measure popover to decide placement (below or above spotlight)
+    const popRect = popover.getBoundingClientRect();
+    const popW = popRect.width || 330;
+    const popH = popRect.height || 180;
+    const gap = 14;
+
+    const spaceBelow = vh - (top + height);
+    const spaceAbove = top;
+    const placeBottom = spaceBelow >= popH + gap || spaceBelow >= spaceAbove;
+
+    let popTop = placeBottom ? top + height + gap : top - popH - gap;
+    popTop = Math.max(12, Math.min(vh - popH - 12, popTop));
+
+    const targetCenterX = left + width / 2;
+    let popLeft = targetCenterX - popW / 2;
+    popLeft = Math.max(12, Math.min(vw - popW - 12, popLeft));
+
+    popover.setAttribute("data-pos", placeBottom ? "bottom" : "top");
+    popover.style.top = `${popTop}px`;
+    popover.style.left = `${popLeft}px`;
+
+    if (arrow) {
+      const arrowLeft = Math.max(20, Math.min(popW - 32, targetCenterX - popLeft - 6));
+      arrow.style.left = `${arrowLeft}px`;
+    }
+  }
+
+  function showStep(nextIdx) {
+    idx = Math.max(0, Math.min(tourSteps.length - 1, nextIdx));
+    const step = tourSteps[idx];
+    const target = document.querySelector(step.selector);
+
+    if (titleEl) titleEl.textContent = step.title;
+    if (descEl) descEl.textContent = step.desc;
+    if (counterEl) counterEl.textContent = `${idx + 1}/${tourSteps.length}`;
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.textContent = idx === tourSteps.length - 1 ? "Hoàn tất" : "Tiếp";
+
+    if (target) {
+      const isSticky = step.selector === ".progress-bar-wrap";
+      if (isSticky) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      positionCurrent();
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(positionCurrent, 360);
+    }
+  }
+
+  function openTour() {
+    ensureAllViewMode();
+    active = true;
+    root.hidden = false;
+    showStep(0);
+  }
+
+  function closeTour() {
+    active = false;
+    root.hidden = true;
+    clearTimeout(scrollTimer);
+  }
+
+  startBtn.addEventListener("click", openTour);
+  closeBtn?.addEventListener("click", closeTour);
+  backdrop?.addEventListener("click", closeTour);
+
+  prevBtn?.addEventListener("click", () => {
+    if (idx > 0) showStep(idx - 1);
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    if (idx < tourSteps.length - 1) {
+      showStep(idx + 1);
+    } else {
+      closeTour();
+    }
+  });
+
+  window.addEventListener("scroll", () => {
+    if (active) positionCurrent();
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (active) positionCurrent();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!active) return;
+    if (e.key === "Escape") closeTour();
+    if (e.key === "ArrowRight") {
+      if (idx < tourSteps.length - 1) showStep(idx + 1);
+      else closeTour();
+    }
+    if (e.key === "ArrowLeft" && idx > 0) showStep(idx - 1);
   });
 }

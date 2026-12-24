@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 
 <body>
@@ -63,6 +63,15 @@
         <a class="nav-link" href="#update-dns">Cập nhật DNS</a>
         <a class="nav-link" href="#faq">Hỏi đáp</a>
         <a class="nav-link" href="https://kivoshop.xyz/#pricing" data-config-link="pricingUrl">Bảng giá</a>
+        <button type="button" class="nav-tour-btn" id="start-tour-btn" title="Hướng dẫn sử dụng trang web">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+          <span>Hướng dẫn</span>
+        </button>
         <a class="nav-btn-ghost" href="https://kivoshop.xyz/" data-config-link="homeUrl">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1220,7 +1229,30 @@
     </svg>
   </button>
 
-  <script src="./app.js?v=5"></script>
+  <!-- Interactive Spotlight Tour Overlay -->
+  <div class="tour-root" id="tour-root" hidden aria-live="polite">
+    <div class="tour-backdrop" id="tour-backdrop"></div>
+    <div class="tour-spotlight" id="tour-spotlight" aria-hidden="true"></div>
+    <div class="tour-popover" id="tour-popover" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+      <div class="tour-arrow" id="tour-arrow" aria-hidden="true"></div>
+      <div class="tour-head">
+        <h3 class="tour-title" id="tour-title"></h3>
+        <button type="button" class="tour-close" id="tour-close" aria-label="Đóng hướng dẫn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="tour-desc" id="tour-desc"></p>
+      <div class="tour-foot">
+        <span class="tour-counter" id="tour-counter">1/6</span>
+        <div class="tour-actions">
+          <button type="button" class="tour-btn-prev" id="tour-prev">Quay lại</button>
+          <button type="button" class="tour-btn-next" id="tour-next">Tiếp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=6"></script>
 </body>
 
 </html>
