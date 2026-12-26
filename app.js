@@ -12,12 +12,12 @@ const SITE_CONFIG = {
 const TOTAL_STEPS = 18;
 const STORAGE_KEY_DONE = "locket_dns_done_steps_v2";
 const STORAGE_KEY_THEME = "locket_dns_theme_v1";
-const STORAGE_KEY_SNOW = "locket_dns_snow_v1";
+const STORAGE_KEY_TET = "locket_dns_tet_petals_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
   initTheme();
-  initSnowfall();
+  initTetBlossoms();
   initProgressAndSteps();
   initPhaseObserver();
   initViewMode();
@@ -429,7 +429,7 @@ function showToast(message) {
 }
 
 function launchConfetti() {
-  const colors = ["#DC2626", "#16A34A", "#FFB000", "#FFD166", "#FFFFFF"];
+  const colors = ["#DC2626", "#FFB000", "#FDE047", "#FB7185", "#FFF7ED"];
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;";
   canvas.width = window.innerWidth;
@@ -480,20 +480,27 @@ function launchConfetti() {
 
 
 /* =========================================
-   10. Christmas Snowfall Effect
+   10. Tết Nguyên Đán Falling Hoa Mai & Hoa Đào
 ========================================= */
-function initSnowfall() {
-  const canvas = document.getElementById("snow-canvas");
-  const toggleBtn = document.getElementById("snow-toggle");
+function initTetBlossoms() {
+  const canvas = document.getElementById("tet-canvas");
+  const toggleBtn = document.getElementById("tet-toggle");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
   const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const saved = localStorage.getItem(STORAGE_KEY_SNOW);
+  const saved = localStorage.getItem(STORAGE_KEY_TET);
   let enabled = saved !== null ? saved === "on" : !prefersReduced;
   let rafId = null;
-  let flakes = [];
+  let petals = [];
+
+  const palette = [
+    { fill: "#FFB703", stroke: "#E08E00" }, // Hoa mai vàng đậm
+    { fill: "#FFD166", stroke: "#EAB308" }, // Hoa mai vàng nhạt
+    { fill: "#FB7185", stroke: "#E11D48" }, // Hoa đào hồng thắm
+    { fill: "#FDA4AF", stroke: "#F43F5E" }, // Hoa đào hồng phớt
+  ];
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -502,19 +509,28 @@ function initSnowfall() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function createFlakes() {
-    const count = window.innerWidth < 768 ? 32 : 56;
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: 1.6 + Math.random() * 3.4,
-      vy: 0.55 + Math.random() * 1.15,
-      vx: (Math.random() - 0.5) * 0.4,
-      phase: Math.random() * Math.PI * 2,
-      sway: 0.35 + Math.random() * 0.65,
-      alpha: 0.45 + Math.random() * 0.5,
-      sparkle: Math.random() < 0.22,
-    }));
+  function createPetals() {
+    const count = window.innerWidth < 768 ? 24 : 42;
+    petals = Array.from({ length: count }, () => {
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      return {
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: 4.5 + Math.random() * 5.2,
+        vy: 0.55 + Math.random() * 1.05,
+        vx: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.45 + Math.random() * 0.75,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.035,
+        flip: Math.random() * Math.PI * 2,
+        vflip: 0.02 + Math.random() * 0.03,
+        alpha: 0.58 + Math.random() * 0.36,
+        fill: color.fill,
+        stroke: color.stroke,
+        sparkle: Math.random() < 0.16,
+      };
+    });
   }
 
   function draw() {
@@ -525,45 +541,48 @@ function initSnowfall() {
 
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
     ctx.clearRect(0, 0, w, h);
 
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
-      f.phase += 0.015;
-      f.x += f.vx + Math.sin(f.phase) * f.sway;
-      f.y += f.vy;
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      p.phase += 0.016;
+      p.rot += p.vrot;
+      p.flip += p.vflip;
+      p.x += p.vx + Math.sin(p.phase) * p.sway;
+      p.y += p.vy;
 
-      if (f.y > h + 8) {
-        f.y = -8;
-        f.x = Math.random() * w;
+      if (p.y > h + 14) {
+        p.y = -14;
+        p.x = Math.random() * w;
       }
-      if (f.x > w + 8) f.x = -8;
-      if (f.x < -8) f.x = w + 8;
+      if (p.x > w + 14) p.x = -14;
+      if (p.x < -14) p.x = w + 14;
 
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.globalAlpha = p.alpha;
 
-      if (isDark) {
-        ctx.fillStyle = f.sparkle
-          ? `rgba(255, 224, 130, ${f.alpha})`
-          : `rgba(255, 255, 255, ${f.alpha})`;
-        ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
-        ctx.shadowBlur = 4;
+      if (p.sparkle) {
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+        ctx.fill();
       } else {
-        // Subtle frosty blue-white & warm gold flakes so they remain visible on cream bg
-        ctx.fillStyle = f.sparkle
-          ? `rgba(245, 168, 0, ${f.alpha * 0.65})`
-          : `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.15)})`;
-        ctx.shadowColor = "rgba(125, 185, 232, 0.72)";
-        ctx.shadowBlur = 5;
+        ctx.rotate(p.rot);
+        ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.flip)));
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.45, p.size * 0.75, p.size * 0.65, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.65, -p.size * 0.85, -p.size * 0.45, 0, -p.size);
+        ctx.fillStyle = p.fill;
+        ctx.fill();
+        ctx.lineWidth = 0.6;
+        ctx.strokeStyle = p.stroke;
+        ctx.stroke();
       }
-
-      ctx.fill();
+      ctx.restore();
     }
 
-    ctx.shadowBlur = 0;
     rafId = requestAnimationFrame(draw);
   }
 
@@ -590,13 +609,13 @@ function initSnowfall() {
   }
 
   resize();
-  createFlakes();
+  createPetals();
   updateUI();
   start();
 
   window.addEventListener("resize", () => {
     resize();
-    createFlakes();
+    createPetals();
   });
 
   document.addEventListener("visibilitychange", () => {
@@ -609,14 +628,14 @@ function initSnowfall() {
 
   toggleBtn?.addEventListener("click", () => {
     enabled = !enabled;
-    localStorage.setItem(STORAGE_KEY_SNOW, enabled ? "on" : "off");
+    localStorage.setItem(STORAGE_KEY_TET, enabled ? "on" : "off");
     updateUI();
     if (enabled) {
       start();
-      showToast("Đã bật hiệu ứng tuyết rơi ❄️");
+      showToast("Đã bật hiệu ứng hoa mai đào rơi 🌸");
     } else {
       stop();
-      showToast("Đã tắt hiệu ứng tuyết rơi.");
+      showToast("Đã tắt hiệu ứng hoa rơi.");
     }
   });
 }

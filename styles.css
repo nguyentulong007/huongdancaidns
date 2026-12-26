@@ -98,21 +98,22 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Soft radial ambient glow */
+/* Soft radial ambient glow (Tết Red & Lucky Gold) */
 .bg-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(640px 420px at 14% -5%, rgba(255, 196, 54, 0.22), transparent 65%),
-    radial-gradient(560px 380px at 88% 8%, rgba(255, 162, 0, 0.14), transparent 65%);
+    radial-gradient(640px 420px at 12% -6%, rgba(220, 38, 38, 0.14), transparent 65%),
+    radial-gradient(580px 400px at 88% 6%, rgba(255, 176, 0, 0.2), transparent 65%),
+    radial-gradient(480px 340px at 50% 98%, rgba(251, 113, 133, 0.1), transparent 65%);
 }
 
 [data-theme="dark"] .bg-glow {
   background:
-    radial-gradient(640px 420px at 14% -5%, rgba(255, 176, 0, 0.12), transparent 65%),
-    radial-gradient(560px 380px at 88% 8%, rgba(255, 145, 0, 0.08), transparent 65%);
+    radial-gradient(640px 420px at 12% -6%, rgba(220, 38, 38, 0.16), transparent 65%),
+    radial-gradient(560px 380px at 88% 8%, rgba(255, 176, 0, 0.12), transparent 65%);
 }
 
 a {
@@ -1546,9 +1547,9 @@ main {
 
 
 /* =========================================
-   Christmas Snowfall & Festive Accents
+   Tết Nguyên Đán Blossoms & Festive Accents
 ========================================= */
-.snow-canvas {
+.tet-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -1557,81 +1558,70 @@ main {
   z-index: 45;
 }
 
-/* Twinkling Fairy Lights along top edge */
-.xmas-lights {
+/* Festive Red & Gold Mini Lantern Garland along top edge */
+.tet-garland {
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
-  height: 11px;
+  height: 13px;
   padding: 0 12px;
   overflow: hidden;
   pointer-events: none;
-  border-bottom: 1px dashed rgba(150, 98, 0, 0.16);
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.12), rgba(255, 176, 0, 0.14), rgba(220, 38, 38, 0.12));
+  border-bottom: 1px solid rgba(220, 38, 38, 0.2);
 }
 
-.xmas-lights span {
-  width: 7px;
-  height: 9px;
-  border-radius: 50% 50% 60% 60%;
+.tet-garland span {
+  width: 9px;
+  height: 10px;
+  border-radius: 45% 45% 50% 50%;
   margin-top: 1px;
-  animation: xmasTwinkle 2.4s ease-in-out infinite alternate;
+  transform-origin: top center;
+  animation: tetLanternSway 2.8s ease-in-out infinite alternate;
 }
 
-.xmas-lights span:nth-child(4n + 1) {
-  background: #EF4444;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.65);
+.tet-garland span:nth-child(odd) {
+  background: radial-gradient(circle at 35% 35%, #FCA5A5, #DC2626 65%, #991B1B);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.65);
   animation-delay: 0s;
 }
 
-.xmas-lights span:nth-child(4n + 2) {
-  background: #FFB000;
-  box-shadow: 0 2px 8px rgba(255, 176, 0, 0.7);
-  animation-delay: 0.6s;
+.tet-garland span:nth-child(even) {
+  background: radial-gradient(circle at 35% 35%, #FEF08A, #F59E0B 65%, #B45309);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.7);
+  animation-delay: 0.7s;
 }
 
-.xmas-lights span:nth-child(4n + 3) {
-  background: #16A34A;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.6);
-  animation-delay: 1.2s;
-}
-
-.xmas-lights span:nth-child(4n + 4) {
-  background: #38BDF8;
-  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.65);
-  animation-delay: 1.8s;
-}
-
-@keyframes xmasTwinkle {
+@keyframes tetLanternSway {
   0% {
-    opacity: 0.42;
-    transform: scale(0.9);
+    opacity: 0.78;
+    transform: rotate(-8deg) scale(0.95);
   }
 
   100% {
     opacity: 1;
-    transform: scale(1.08);
+    transform: rotate(8deg) scale(1.06);
   }
 }
 
-/* Santa Hat on Brand Logo */
+/* Golden Apricot Blossom on Brand Logo */
 .brand-logo-wrap {
   position: relative;
   display: inline-flex;
 }
 
-.santa-hat {
+.tet-blossom {
   position: absolute;
-  top: -11px;
-  left: -7px;
-  width: 24px;
-  height: 19px;
-  transform: rotate(-16deg);
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
   pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 2px 4px rgba(185, 28, 28, 0.25));
 }
 
-/* Snow Toggle Button */
-.snow-toggle {
+/* Blossom Toggle Button */
+.tet-toggle {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1644,51 +1634,58 @@ main {
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
-.snow-toggle.active {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.55);
-  color: #0284C7;
+.tet-toggle.active {
+  background: rgba(251, 113, 133, 0.14);
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #F59E0B;
 }
 
-[data-theme="dark"] .snow-toggle.active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(125, 211, 252, 0.5);
-  color: #7DD3FC;
+[data-theme="dark"] .tet-toggle.active {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(251, 113, 133, 0.48);
+  color: #FCD34D;
 }
 
-.snow-toggle:hover {
-  transform: rotate(20deg);
-  border-color: var(--amber);
+.tet-toggle:hover {
+  transform: rotate(22deg);
+  border-color: #DC2626;
 }
 
-/* Festive Hero Pill & Completion Greeting */
-.hero-pill.xmas-pill {
-  background: linear-gradient(90deg, rgba(220, 38, 38, 0.09), var(--amber-soft), rgba(22, 163, 74, 0.1));
-  border-color: rgba(220, 38, 38, 0.25);
+/* Festive Tết Hero Pill & Completion Greeting */
+.hero-pill.tet-pill {
+  color: #991B1B;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.12), rgba(255, 208, 67, 0.24), rgba(220, 38, 38, 0.12));
+  border-color: rgba(220, 38, 38, 0.34);
 }
 
-.xmas-greeting {
+[data-theme="dark"] .hero-pill.tet-pill {
+  color: #FDE68A;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.26), rgba(245, 158, 11, 0.2), rgba(220, 38, 38, 0.26));
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+.tet-greeting {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 10px;
-  padding: 4px 13px;
+  padding: 5px 14px;
   border-radius: 99px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   color: #B91C1C;
-  background: rgba(220, 38, 38, 0.1);
-  border: 1px solid rgba(220, 38, 38, 0.22);
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.12), rgba(255, 176, 0, 0.16));
+  border: 1px solid rgba(220, 38, 38, 0.3);
 }
 
-[data-theme="dark"] .xmas-greeting {
-  color: #FCA5A5;
-  background: rgba(220, 38, 38, 0.18);
-  border-color: rgba(248, 113, 113, 0.35);
+[data-theme="dark"] .tet-greeting {
+  color: #FDE68A;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.26), rgba(255, 176, 0, 0.18));
+  border-color: rgba(248, 113, 113, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-lights span {
+  .tet-garland span {
     animation: none;
   }
 }

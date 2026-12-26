@@ -27,30 +27,36 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 
 <body>
   <!-- Subtle ambient background glow -->
   <div class="bg-glow" aria-hidden="true"></div>
 
-  <!-- Christmas Snowfall Canvas -->
-  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Tết Falling Hoa Mai & Hoa Đào Canvas -->
+  <canvas id="tet-canvas" class="tet-canvas" aria-hidden="true"></canvas>
 
   <!-- Top Navigation -->
   <header class="nav-wrapper">
-    <!-- Twinkling Christmas Fairy Lights -->
-    <div class="xmas-lights" aria-hidden="true">
+    <!-- Festive Red & Gold Tết Lantern Garland -->
+    <div class="tet-garland" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
     <nav class="nav" aria-label="Điều hướng chính">
       <a class="brand" href="https://kivoshop.xyz/" data-config-link="homeUrl">
         <span class="brand-logo-wrap">
           <img src="./assets/logo.webp" alt="Logo Locket Gold" width="34" height="34">
-          <svg class="santa-hat" viewBox="0 0 36 28" aria-hidden="true">
-            <path d="M4 22 C7 8, 17 3, 29 9 C24 11, 21 15, 22 22 Z" fill="#DC2626"/>
-            <rect x="2" y="19.5" width="22" height="5.5" rx="2.8" fill="#FFFFFF" stroke="#E5D5B5" stroke-width="0.8"/>
-            <circle cx="30" cy="10" r="3.6" fill="#FFFFFF" stroke="#E5D5B5" stroke-width="0.8"/>
+          <svg class="tet-blossom" viewBox="0 0 32 32" aria-hidden="true">
+            <g fill="#FFD043" stroke="#E08E00" stroke-width="0.9">
+              <circle cx="16" cy="8.5" r="5.2" />
+              <circle cx="23.2" cy="13.8" r="5.2" />
+              <circle cx="20.4" cy="22.2" r="5.2" />
+              <circle cx="11.6" cy="22.2" r="5.2" />
+              <circle cx="8.8" cy="13.8" r="5.2" />
+            </g>
+            <circle cx="16" cy="16" r="3.4" fill="#DC2626" />
+            <circle cx="16" cy="16" r="1.4" fill="#FEF08A" />
           </svg>
         </span>
         <div class="brand-text">
@@ -79,16 +85,15 @@
           </svg>
           <span>Trang chủ</span>
         </a>
-        <button type="button" class="snow-toggle active" id="snow-toggle" aria-label="Bật hoặc tắt tuyết rơi"
-          aria-pressed="true" title="Bật / tắt tuyết rơi">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="2" x2="22" y1="12" y2="12" />
-            <line x1="12" x2="12" y1="2" y2="22" />
-            <path d="m20 16-4-4 4-4" />
-            <path d="m4 8 4 4-4 4" />
-            <path d="m16 4-4 4-4-4" />
-            <path d="m8 20 4-4 4 4" />
+        <button type="button" class="tet-toggle active" id="tet-toggle" aria-label="Bật hoặc tắt hoa mai đào rơi"
+          aria-pressed="true" title="Bật / tắt hoa mai đào rơi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="6.5" r="3.4" />
+            <circle cx="17.2" cy="10.3" r="3.4" />
+            <circle cx="15.2" cy="16.5" r="3.4" />
+            <circle cx="8.8" cy="16.5" r="3.4" />
+            <circle cx="6.8" cy="10.3" r="3.4" />
+            <circle cx="12" cy="12" r="2.2" fill="#DC2626" />
           </svg>
         </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng tối"
@@ -146,9 +151,9 @@
   <main>
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-pill xmas-pill">
-        <span aria-hidden="true">🎄</span>
-        <span>Giáng sinh an lành · Hướng dẫn iOS / iPhone</span>
+      <div class="hero-pill tet-pill">
+        <span aria-hidden="true">🧧</span>
+        <span>Chúc Mừng Năm Mới · Hướng dẫn iOS / iPhone</span>
       </div>
 
       <h1 id="hero-title">Cài đặt DNS <span class="text-gradient">Locket Gold</span></h1>
@@ -1010,7 +1015,7 @@
           <path d="m9 12 2 2 4-4" />
         </svg>
       </div>
-      <div class="xmas-greeting">🎄 Chúc bạn Giáng sinh an lành!</div>
+      <div class="tet-greeting">🧧 Chúc Mừng Năm Mới · An Khang Thịnh Vượng!</div>
       <h2 id="done-title">Hoàn tất cài đặt!</h2>
       <p>
         Bạn đã hoàn thành đủ 18 bước cấu hình DNS và bật tin cậy chứng chỉ. Đừng quên <strong>xóa Locket tải
@@ -1170,7 +1175,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="./assets/logo.webp" alt="Locket Gold" width="24" height="24">
-        <span>❄️ Merry Christmas · Locket Gold · Hướng dẫn cài đặt DNS</span>
+        <span>🌸 Chúc Mừng Năm Mới · Locket Gold · Hướng dẫn cài đặt DNS</span>
       </div>
       <div class="footer-links">
         <a href="#phase-1">Tải hồ sơ</a>
@@ -1252,7 +1257,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 
 </html>
