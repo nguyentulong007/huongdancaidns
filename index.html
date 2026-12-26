@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 
 <body>
@@ -252,47 +252,49 @@
         <span>Chúc Mừng Năm Mới · Hướng dẫn iOS / iPhone</span>
       </div>
 
-      <h1 id="hero-title">Cài đặt DNS <span class="text-gradient">Locket Gold</span></h1>
+      <h1 id="hero-title">Hướng dẫn DNS <span class="text-gradient">Locket Gold</span></h1>
       <p class="hero-subtitle">
-        Làm theo 18 bước trực quan có ảnh chụp màn hình thực tế để tải hồ sơ cấu hình DNS và bật tin cậy chứng chỉ trên
-        iPhone chỉ trong 2 phút.
+        Chọn đúng mục bạn cần bên dưới — cài mới lần đầu hoặc xóa DNS cũ để cập nhật DNS mới chỉ trong 2 phút.
       </p>
 
-      <!-- Quick Info Chips -->
-      <div class="hero-meta">
-        <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <polyline points="12 6 12 12 16 14" />
-          </svg>
-          ~2 phút thực hiện
-        </span>
-        <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-            <path d="M12 18h.01" />
-          </svg>
-          Hỗ trợ mọi dòng iPhone
-        </span>
-        <span class="meta-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <polyline points="22 4 12 14.01 9 11.01" />
-          </svg>
-          18 bước kèm ảnh nét
-        </span>
+      <!-- Main 2-Tab Guide Switcher -->
+      <div class="guide-tabs" id="guide-tabs" role="tablist" aria-label="Chọn loại hướng dẫn DNS">
+        <button type="button" class="guide-tab active" id="tab-install" role="tab" aria-selected="true"
+          aria-controls="panel-install" data-guide-tab="install">
+          <span class="guide-tab-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+              <path d="M12 18h.01" />
+            </svg>
+          </span>
+          <span class="guide-tab-text">
+            <strong>Cài DNS mới</strong>
+            <small>18 bước cho khách cài lần đầu</small>
+          </span>
+        </button>
+
+        <button type="button" class="guide-tab" id="tab-update" role="tab" aria-selected="false"
+          aria-controls="panel-update" data-guide-tab="update">
+          <span class="guide-tab-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </span>
+          <span class="guide-tab-text">
+            <strong>Xóa cũ &amp; Cập nhật DNS</strong>
+            <small>3 bước gọn cho khách đã cài trước</small>
+          </span>
+        </button>
       </div>
+    </section>
 
-      <!-- Quick Jump for Returning Customers -->
-      <a href="#update-dns" class="update-dns-jump">
-        <span class="update-jump-badge">Cập nhật DNS</span>
-        <span>Đang dùng DNS cũ? Xem cách <strong>xóa DNS cũ &amp; cập nhật DNS mới</strong></span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </a>
-
+    <!-- TAB PANEL 1: INSTALL NEW DNS (18 STEPS) -->
+    <div class="guide-panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install" data-guide-panel="install">
       <!-- 3-Phase Roadmap Summary -->
       <div class="roadmap-grid">
         <a href="#phase-1" class="roadmap-item">
@@ -345,7 +347,6 @@
         </div>
         <p class="view-hint">Mẹo: Nhấn vào ảnh để phóng to · Tích chọn mỗi bước để lưu tiến độ</p>
       </div>
-    </section>
 
     <!-- Focus Mode Navigator (Visible only in Focus Mode) -->
     <div class="focus-nav" id="focus-nav" hidden>
@@ -1130,68 +1131,71 @@
           VIP</a>
       </div>
     </section>
+    </div>
 
-    <!-- Delete Old DNS & Update New DNS Section -->
-    <section class="update-dns-section" id="update-dns" aria-labelledby="update-dns-title">
-      <div class="section-heading">
-        <span class="phase-tag">Dành cho khách đã cài trước đó</span>
-        <h2 id="update-dns-title">Xóa DNS cũ &amp; Cập nhật DNS mới</h2>
-        <p>Nếu máy bạn đang có hồ sơ DNS cũ, hãy gỡ sạch trước rồi tải lại hồ sơ DNS mới theo 3 bước bên dưới.</p>
-      </div>
+    <!-- TAB PANEL 2: DELETE OLD DNS & UPDATE NEW DNS -->
+    <div class="guide-panel" id="panel-update" role="tabpanel" aria-labelledby="tab-update" data-guide-panel="update" hidden>
+      <section class="update-dns-section is-tab-view" id="update-dns" aria-labelledby="update-dns-title">
+        <div class="update-dns-card">
+          <div class="update-card-head">
+            <span class="phase-tag">Dành cho khách đã cài DNS trước đó</span>
+            <h2 id="update-dns-title">Xóa DNS cũ &amp; Cập nhật DNS mới</h2>
+            <p>Chỉ cần làm gọn 3 bước sau để gỡ DNS cũ và cài hồ sơ DNS mới.</p>
+          </div>
 
-      <div class="update-dns-card">
-        <ol class="update-steps">
-          <li class="update-step">
-            <span class="update-step-num">1</span>
-            <div class="update-step-body">
-              <h3>Xóa hồ sơ DNS cũ trên iPhone</h3>
-              <p>
-                Mở <strong>Cài đặt</strong> → <strong>Cài đặt chung</strong> → <strong>Quản lý VPN &amp; thiết bị</strong>
-                (hoặc <strong>Quản lý VPN, DNS &amp; Thiết bị</strong>). Tại mục <strong>Hồ sơ cấu hình</strong>, chọn hồ sơ DNS cũ
-                (ví dụ <strong>KIVO SHOP</strong> hoặc <strong>Locket Gold</strong>) → nhấn <strong>Xóa hồ sơ</strong> (màu đỏ),
-                nhập mật mã iPhone nếu được hỏi rồi xác nhận <strong>Xóa</strong>.
-              </p>
-            </div>
-          </li>
+          <ol class="update-steps">
+            <li class="update-step">
+              <span class="update-step-num">1</span>
+              <div class="update-step-body">
+                <h3>Xóa hồ sơ DNS cũ trên iPhone</h3>
+                <p>
+                  Mở <strong>Cài đặt</strong> → <strong>Cài đặt chung</strong> → <strong>Quản lý VPN &amp; thiết bị</strong>
+                  (hoặc <strong>Quản lý VPN, DNS &amp; Thiết bị</strong>) → chọn hồ sơ cũ
+                  (<strong>KIVO SHOP</strong> / <strong>Locket Gold</strong>) → nhấn <strong>Xóa hồ sơ</strong> (chữ đỏ)
+                  và nhập mật mã để xóa sạch.
+                </p>
+              </div>
+            </li>
 
-          <li class="update-step">
-            <span class="update-step-num">2</span>
-            <div class="update-step-body">
-              <h3>Nhập username để tải hồ sơ DNS mới</h3>
-              <p>
-                Mở đường dẫn bên dưới bằng trình duyệt <strong>Safari</strong> trên iPhone, sau đó <strong>nhập username Locket</strong>
-                của bạn để hệ thống duyệt và tải hồ sơ DNS mới về máy:
-              </p>
-              <div class="update-link-box">
-                <a class="btn primary" href="https://kivoshop.xyz/?tai-dns=1" data-config-link="updateDnsUrl" target="_blank" rel="noopener noreferrer">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-                  <span>Mở kivoshop.xyz/?tai-dns=1</span>
-                </a>
-                <button type="button" class="btn secondary" id="copy-update-dns-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <span>Sao chép link Safari</span>
+            <li class="update-step">
+              <span class="update-step-num">2</span>
+              <div class="update-step-body">
+                <h3>Nhập username để tải hồ sơ DNS mới</h3>
+                <p>
+                  Mở link bên dưới bằng trình duyệt <strong>Safari</strong> trên iPhone, sau đó <strong>nhập username Locket</strong>
+                  của bạn để duyệt và tải hồ sơ DNS mới:
+                </p>
+                <div class="update-link-box">
+                  <a class="btn primary" href="https://kivoshop.xyz/?tai-dns=1" data-config-link="updateDnsUrl" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                    <span>Mở kivoshop.xyz/?tai-dns=1</span>
+                  </a>
+                  <button type="button" class="btn secondary" id="copy-update-dns-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Sao chép link Safari</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <li class="update-step">
+              <span class="update-step-num">3</span>
+              <div class="update-step-body">
+                <h3>Cài đặt lại y như 18 bước ở mục “Cài DNS mới”</h3>
+                <p>
+                  Sau khi nhập username tại <code>https://kivoshop.xyz/?tai-dns=1</code>, làm theo y hệt <strong>18 bước hướng dẫn</strong>
+                  (Tải hồ sơ → Cài đặt → Bật tin cậy chứng nhận → Xóa Locket tải lại, vào app cho phép hết rồi vuốt ra vào lại).
+                </p>
+                <button type="button" class="btn primary update-go-install" id="go-to-install-btn">
+                  <span>Xem hướng dẫn 18 bước chi tiết</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </div>
-            </div>
-          </li>
-
-          <li class="update-step">
-            <span class="update-step-num">3</span>
-            <div class="update-step-body">
-              <h3>Cài đặt lại y như 18 bước ở trên</h3>
-              <p>
-                Sau khi nhập username tại <code>https://kivoshop.xyz/?tai-dns=1</code>, bạn chỉ cần làm theo <strong>y hệt 18 bước hướng dẫn phía trên</strong>
-                (Kiểm tra &amp; Duyệt DNS → Tải hồ sơ → Cài đặt → Bật tin cậy chứng nhận → Xóa Locket tải lại, vào app cho phép hết và vuốt Locket ra vào lại).
-              </p>
-              <a class="update-back-link" href="#phase-1">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-                <span>Quay lên xem 18 bước cài đặt</span>
-              </a>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
 
     <!-- FAQ / Troubleshooting Section -->
     <section class="faq-section" id="faq" aria-labelledby="faq-title">
@@ -1353,7 +1357,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 
 </html>

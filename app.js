@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
   initTheme();
   initTetBlossoms();
+  initGuideTabs();
   initProgressAndSteps();
   initPhaseObserver();
   initViewMode();
@@ -65,6 +66,74 @@ function initTheme() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     setTheme(isDark ? "light" : "dark");
   });
+}
+
+/* =========================================
+   2b. Main 2-Tab Switcher (Install vs Update DNS)
+========================================= */
+let switchGuideTabFn = null;
+
+function initGuideTabs() {
+  const tabs = document.querySelectorAll("[data-guide-tab]");
+  const panels = document.querySelectorAll("[data-guide-panel]");
+  const progressBar = document.getElementById("progress-bar-wrap");
+  const goInstallBtn = document.getElementById("go-to-install-btn");
+
+  if (!tabs.length || !panels.length) return;
+
+  function setTab(tabName, options = {}) {
+    const target = tabName === "update" ? "update" : "install";
+    tabs.forEach((btn) => {
+      const isMatch = btn.getAttribute("data-guide-tab") === target;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-guide-panel") !== target;
+    });
+    if (progressBar) {
+      progressBar.hidden = target !== "install";
+    }
+    if (options.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  switchGuideTabFn = setTab;
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setTab(btn.getAttribute("data-guide-tab"));
+    });
+  });
+
+  // Navbar / footer links pointing to #update-dns switch directly to Tab 2
+  document.querySelectorAll('a[href="#update-dns"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      setTab("update", { scrollToTop: true });
+    });
+  });
+
+  // Phase links switch back to Install tab if currently on Update tab
+  document.querySelectorAll('a[href^="#phase-"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      setTab("install");
+    });
+  });
+
+  goInstallBtn?.addEventListener("click", () => {
+    setTab("install");
+    const phase1 = document.getElementById("phase-1");
+    if (phase1) {
+      phase1.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // Auto-open Update tab if URL hash is #update-dns
+  if (window.location.hash === "#update-dns") {
+    setTab("update");
+  }
 }
 
 /* =========================================
@@ -627,39 +696,45 @@ function initTour() {
 
   const tourSteps = [
     {
+      selector: "#guide-tabs",
+      tab: "install",
+      title: "Bước 1 · Chọn Cài DNS mới hoặc Cập nhật DNS",
+      desc: "Trang chia rõ 2 mục ngay đầu trang: “Cài DNS mới” (18 bước cho khách mới) và “Xóa cũ & Cập nhật DNS” (3 bước gọn cho khách đã cài trước).",
+      pad: 8,
+    },
+    {
       selector: ".progress-bar-wrap",
-      title: "Bước 1 · Chuyển nhanh giai đoạn & tiến độ",
+      tab: "install",
+      title: "Bước 2 · Chuyển nhanh giai đoạn & tiến độ",
       desc: "Bấm vào 3 giai đoạn (Tải hồ sơ · Cài DNS · Tin cậy) để nhảy tới đúng mục cần xem và theo dõi số bước bạn đã làm xong.",
       pad: 6,
     },
     {
-      selector: ".update-dns-jump",
-      title: "Bước 2 · Xóa DNS cũ & cập nhật DNS mới",
-      desc: "Nếu máy bạn từng cài DNS cũ trước đó, bấm nhanh vào đây để xem hướng dẫn gỡ DNS cũ và tải hồ sơ mới tại kivoshop.xyz/?tai-dns=1.",
-      pad: 8,
-    },
-    {
       selector: ".view-switch",
+      tab: "install",
       title: "Bước 3 · Đổi chế độ xem hướng dẫn",
       desc: "Chọn “Xem tất cả (18 bước)” để cuộn mượt toàn bộ, hoặc “Từng bước một” để tập trung làm từng thao tác gọn gàng trên điện thoại.",
       pad: 8,
     },
     {
       selector: "#step-1 .phone-frame",
+      tab: "install",
       title: "Bước 4 · Nhấn vào ảnh để phóng to",
       desc: "Mỗi bước đều có ảnh chụp iPhone thực tế. Bấm trực tiếp vào ảnh để phóng to toàn màn hình cho dễ nhìn từng nút bấm.",
       pad: 8,
     },
     {
       selector: "#step-1 .done-toggle",
+      tab: "install",
       title: "Bước 5 · Đánh dấu bước đã làm xong",
       desc: "Làm xong bước nào, bấm nút này để tích xanh lưu tiến độ (tự nhớ kể cả khi đóng trình duyệt) để không bị nhầm bước.",
       pad: 8,
     },
     {
       selector: "#update-dns .update-dns-card",
-      title: "Bước 6 · Cập nhật DNS & Hỏi đáp lỗi thường gặp",
-      desc: "Cuối trang có sẵn hướng dẫn xóa DNS cũ, link tải lại DNS mới và mục Hỏi đáp xử lý nhanh nếu gặp sự cố khi cài.",
+      tab: "update",
+      title: "Bước 6 · Mục Xóa DNS cũ & Cập nhật DNS mới",
+      desc: "Khi chọn tab Cập nhật DNS, bạn sẽ thấy ngay 3 bước xóa DNS cũ, nút mở/sao chép link kivoshop.xyz/?tai-dns=1 và nút quay lại 18 bước cài.",
       pad: 8,
     },
   ];
@@ -727,6 +802,9 @@ function initTour() {
   function showStep(nextIdx) {
     idx = Math.max(0, Math.min(tourSteps.length - 1, nextIdx));
     const step = tourSteps[idx];
+    if (step.tab && switchGuideTabFn) {
+      switchGuideTabFn(step.tab);
+    }
     const target = document.querySelector(step.selector);
 
     if (titleEl) titleEl.textContent = step.title;

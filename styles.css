@@ -2402,3 +2402,140 @@ main {
     font-size: 12px;
   }
 }
+
+
+/* =========================================
+   Main 2-Tab Guide Switcher (Install vs Update)
+========================================= */
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.guide-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  transition: all 0.2s ease;
+}
+
+.guide-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.guide-tab.active {
+  background: linear-gradient(135deg, #FFB703 0%, #FFB000 100%);
+  color: #231907;
+  border-color: #E59400;
+  box-shadow: var(--shadow-amber);
+}
+
+.guide-tab-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--amber-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.guide-tab.active .guide-tab-icon {
+  background: rgba(35, 25, 7, 0.14);
+  color: #231907;
+}
+
+.guide-tab-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.28;
+}
+
+.guide-tab-text strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-tab-text small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.guide-panel[hidden] {
+  display: none;
+}
+
+.guide-panel {
+  animation: fadeSlideIn 0.24s ease;
+}
+
+.guide-panel .view-controls {
+  margin-bottom: 24px;
+}
+
+.update-dns-section.is-tab-view {
+  margin-top: 6px;
+}
+
+.update-card-head {
+  text-align: center;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.update-card-head h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  margin: 4px 0 6px;
+}
+
+.update-card-head p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.update-go-install {
+  margin-top: 14px;
+}
+
+.progress-bar-wrap[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .guide-tabs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .guide-tab {
+    padding: 12px 14px;
+  }
+
+  .update-go-install {
+    width: 100%;
+  }
+}
