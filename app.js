@@ -73,11 +73,56 @@ function initTheme() {
 ========================================= */
 let switchGuideTabFn = null;
 
+function populateUpdateSteps() {
+  const container = document.getElementById("update-steps-flow");
+  const installFlow = document.getElementById("steps-flow");
+  const completionCard = document.querySelector("#panel-install .completion-card");
+  if (!container || !installFlow || container.childElementCount > 0) return;
+
+  for (let i = 2; i <= TOTAL_STEPS; i++) {
+    // Insert phase divider headers before Step 6 and Step 15
+    if (i === 6) {
+      const p2 = document.getElementById("phase-2");
+      if (p2) {
+        const p2Clone = p2.cloneNode(true);
+        p2Clone.removeAttribute("id");
+        p2Clone.removeAttribute("data-phase-section");
+        container.appendChild(p2Clone);
+      }
+    }
+    if (i === 15) {
+      const p3 = document.getElementById("phase-3");
+      if (p3) {
+        const p3Clone = p3.cloneNode(true);
+        p3Clone.removeAttribute("id");
+        p3Clone.removeAttribute("data-phase-section");
+        container.appendChild(p3Clone);
+      }
+    }
+
+    const stepEl = document.getElementById(`step-${i}`);
+    if (stepEl) {
+      const clone = stepEl.cloneNode(true);
+      clone.id = `u-step-${i}`;
+      container.appendChild(clone);
+    }
+  }
+
+  if (completionCard) {
+    const doneClone = completionCard.cloneNode(true);
+    const doneHeading = doneClone.querySelector("#done-title");
+    if (doneHeading) doneHeading.removeAttribute("id");
+    doneClone.removeAttribute("aria-labelledby");
+    container.appendChild(doneClone);
+  }
+}
+
 function initGuideTabs() {
+  populateUpdateSteps();
+
   const tabs = document.querySelectorAll("[data-guide-tab]");
   const panels = document.querySelectorAll("[data-guide-panel]");
   const progressBar = document.getElementById("progress-bar-wrap");
-  const goInstallBtn = document.getElementById("go-to-install-btn");
 
   if (!tabs.length || !panels.length) return;
 
@@ -120,14 +165,6 @@ function initGuideTabs() {
     link.addEventListener("click", () => {
       setTab("install");
     });
-  });
-
-  goInstallBtn?.addEventListener("click", () => {
-    setTab("install");
-    const step2 = document.getElementById("step-2");
-    if (step2) {
-      step2.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   });
 
   // Auto-open Update tab if URL hash is #update-dns
@@ -240,7 +277,7 @@ function renderProgressUI() {
 ========================================= */
 function initPhaseObserver() {
   const pills = document.querySelectorAll(".phase-pill");
-  const cards = document.querySelectorAll(".step-card");
+  const cards = document.querySelectorAll("#steps-flow .step-card");
 
   if (!("IntersectionObserver" in window) || !cards.length) return;
 
@@ -296,7 +333,7 @@ function initViewMode() {
 
   function goToFocusStep(stepNum) {
     activeStep = Math.min(TOTAL_STEPS, Math.max(1, stepNum));
-    document.querySelectorAll(".step-card").forEach((card) => {
+    stepsFlow?.querySelectorAll(".step-card").forEach((card) => {
       const num = Number(card.getAttribute("data-step"));
       card.classList.toggle("focus-active", num === activeStep);
     });
