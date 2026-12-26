@@ -1620,35 +1620,71 @@ main {
   filter: drop-shadow(0 2px 4px rgba(185, 28, 28, 0.25));
 }
 
-/* Blossom Toggle Button */
-.tet-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+/* Left Peach Blossom (Hoa Đào) & Right Apricot Blossom (Hoa Mai) Branches */
+.tet-branch {
+  position: fixed;
+  top: calc(var(--nav-height) - 8px);
+  width: 230px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 12px rgba(121, 56, 20, 0.14));
 }
 
-.tet-toggle.active {
-  background: rgba(251, 113, 133, 0.14);
-  border-color: rgba(220, 38, 38, 0.45);
-  color: #F59E0B;
+.tet-branch svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-[data-theme="dark"] .tet-toggle.active {
-  background: rgba(220, 38, 38, 0.22);
-  border-color: rgba(251, 113, 133, 0.48);
-  color: #FCD34D;
+.tet-branch-left {
+  left: -6px;
+  transform-origin: top left;
+  animation: tetBranchLeft 6s ease-in-out infinite alternate;
 }
 
-.tet-toggle:hover {
-  transform: rotate(22deg);
-  border-color: #DC2626;
+.tet-branch-right {
+  right: -6px;
+  transform-origin: top right;
+  animation: tetBranchRight 6.4s ease-in-out infinite alternate;
+}
+
+@keyframes tetBranchLeft {
+  0% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(2deg); }
+}
+
+@keyframes tetBranchRight {
+  0% { transform: rotate(1.5deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+@media (max-width: 1240px) {
+  .tet-branch {
+    width: 165px;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 980px) {
+  .tet-branch {
+    width: 120px;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .tet-branch {
+    width: 92px;
+    opacity: 0.34;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-branch-left,
+  .tet-branch-right {
+    animation: none;
+  }
 }
 
 /* Festive Tết Hero Pill & Completion Greeting */

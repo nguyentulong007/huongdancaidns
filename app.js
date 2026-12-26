@@ -12,7 +12,6 @@ const SITE_CONFIG = {
 const TOTAL_STEPS = 18;
 const STORAGE_KEY_DONE = "locket_dns_done_steps_v2";
 const STORAGE_KEY_THEME = "locket_dns_theme_v1";
-const STORAGE_KEY_TET = "locket_dns_tet_petals_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
@@ -484,14 +483,10 @@ function launchConfetti() {
 ========================================= */
 function initTetBlossoms() {
   const canvas = document.getElementById("tet-canvas");
-  const toggleBtn = document.getElementById("tet-toggle");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const saved = localStorage.getItem(STORAGE_KEY_TET);
-  let enabled = saved !== null ? saved === "on" : !prefersReduced;
   let rafId = null;
   let petals = [];
 
@@ -534,7 +529,7 @@ function initTetBlossoms() {
   }
 
   function draw() {
-    if (!enabled || document.hidden) {
+    if (document.hidden) {
       rafId = null;
       return;
     }
@@ -586,31 +581,14 @@ function initTetBlossoms() {
     rafId = requestAnimationFrame(draw);
   }
 
-  function updateUI() {
-    if (toggleBtn) {
-      toggleBtn.classList.toggle("active", enabled);
-      toggleBtn.setAttribute("aria-pressed", String(enabled));
-    }
-    canvas.style.display = enabled ? "block" : "none";
-  }
-
   function start() {
-    if (enabled && !rafId && !document.hidden) {
+    if (!rafId && !document.hidden) {
       rafId = requestAnimationFrame(draw);
     }
   }
 
-  function stop() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  }
-
   resize();
   createPetals();
-  updateUI();
   start();
 
   window.addEventListener("resize", () => {
@@ -623,19 +601,6 @@ function initTetBlossoms() {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     } else {
       start();
-    }
-  });
-
-  toggleBtn?.addEventListener("click", () => {
-    enabled = !enabled;
-    localStorage.setItem(STORAGE_KEY_TET, enabled ? "on" : "off");
-    updateUI();
-    if (enabled) {
-      start();
-      showToast("Đã bật hiệu ứng hoa mai đào rơi 🌸");
-    } else {
-      stop();
-      showToast("Đã tắt hiệu ứng hoa rơi.");
     }
   });
 }
