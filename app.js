@@ -124,9 +124,9 @@ function initGuideTabs() {
 
   goInstallBtn?.addEventListener("click", () => {
     setTab("install");
-    const phase1 = document.getElementById("phase-1");
-    if (phase1) {
-      phase1.scrollIntoView({ behavior: "smooth", block: "start" });
+    const step2 = document.getElementById("step-2");
+    if (step2) {
+      step2.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
@@ -734,7 +734,7 @@ function initTour() {
       selector: "#update-dns .update-dns-card",
       tab: "update",
       title: "Bước 6 · Mục Xóa DNS cũ & Cập nhật DNS mới",
-      desc: "Khi chọn tab Cập nhật DNS, bạn sẽ thấy ngay 3 bước xóa DNS cũ, nút mở/sao chép link kivoshop.xyz/?tai-dns=1 và nút quay lại 18 bước cài.",
+      desc: "Khi chọn tab Cập nhật DNS, bạn sẽ thấy ngay 3 bước xóa DNS cũ, nút mở/sao chép link kivoshop.xyz/?tai-dns=1 và nút nhảy thẳng tới Bước 2 → Bước 18.",
       pad: 8,
     },
   ];
